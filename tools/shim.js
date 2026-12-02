@@ -109,8 +109,8 @@ function vToast(t){let el=document.getElementById("wjsVt");if(!el){el=document.c
  el.textContent=t;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,5000)}
 addEventListener("keydown",e=>{if(e.key!=="v"&&e.key!=="V")return;if(/input|textarea|select/i.test(e.target.tagName))return;
  const all=voices();if(!all.length){vToast("No voices found on this browser");return}
- const cur=pickVoice(),i=all.findIndex(v=>v.name===cur?.name),nx=all[(i+1)%all.length];LS.set(VKEY,nx.name);
- vToast("Voice "+(all.indexOf(nx)+1)+" of "+all.length+": "+nx.name.replace(/ - English.*$/,"").replace(/^Microsoft /,"")+"  (press V for the next one)");
+ const cur=pickVoice(),i=all.findIndex(v=>v.name===cur?.name),now=Date.now(),nx=(now-(window._wjsV||0)<15000)?all[(i+1)%all.length]:(cur||all[0]);window._wjsV=now;LS.set(VKEY,nx.name);
+ vToast("Voice "+(all.indexOf(nx)+1)+" of "+all.length+": "+nx.name.replace(/ - English.*$/,"").replace(/^Microsoft /,"")+"  (press V again for the next one)");
  speakNow("Ladies and gentlemen, Danny Thomas, perm placement, worth five thousand pounds.",nx,1)},true);
 
 
