@@ -88,10 +88,30 @@ function docRef(p){return{id:p.split("/").pop(),path:p,
  get(){return Promise.resolve(docSnap(p))},set:ro,update:ro,delete:ro}}
 const db={doc:docRef,collection:query};
 
-/* ---- voice ---- */
-const tts={speak:(text,o)=>new Promise(res=>{try{const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=(o&&o.rate)||1;
- const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang)&&/male|daniel|george|ryan/i.test(v.name))||speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang));if(v)u.voice=v;
- u.onend=res;u.onerror=res;speechSynthesis.speak(u)}catch(_){res()}})};
+/* ---- voice ----
+   Picks the most natural voice the browser has: Edge's "Natural" voices first,
+   then Google's online voices, never the old robotic Windows ones if better exist.
+   On the screen, press V to hear the next voice; the choice is remembered. */
+const VKEY="wjs-voice";
+const vScore=v=>{const n=v.name.toLowerCase(),l=(v.lang||"").toLowerCase();let s=0;
+ if(!l.startsWith("en"))return -1;if(l==="en-gb")s+=40;
+ if(/natural/.test(n))s+=100;if(/online/.test(n))s+=20;if(/google/.test(n))s+=60;
+ if(/(ryan|thomas|sonia|libby|maisie|male)/.test(n))s+=8;
+ if(/microsoft (george|hazel|susan|david|zira|mark)\b/.test(n)&&!/online|natural/.test(n))s-=50;
+ if(v.localService===false)s+=5;return s};
+const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>vScore(v)>=0).sort((a,c)=>vScore(c)-vScore(a))}catch(_){return[]}};
+const pickVoice=()=>{const all=voices(),saved=LS.get(VKEY);return all.find(v=>v.name===saved)||all[0]||null};
+try{speechSynthesis.onvoiceschanged=()=>{}}catch(_){}
+const speakNow=(text,v,rate)=>new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-GB";u.rate=rate||1;u.pitch=1;
+ u.onend=res;u.onerror=res;speechSynthesis.speak(u);setTimeout(res,20000)}catch(_){res()}});
+const tts={speak:(text,o)=>speakNow(Array.isArray(text)?text.filter(Boolean).join(", "):text,pickVoice(),o&&o.rate)};
+function vToast(t){let el=document.getElementById("wjsVt");if(!el){el=document.createElement("div");el.id="wjsVt";el.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483001;background:rgba(4,12,25,.92);border:1px solid #0076c0;color:#fff;font:600 20px 'Inter Tight',system-ui,sans-serif;padding:14px 22px;border-radius:12px;transition:opacity .4s";document.body.appendChild(el)}
+ el.textContent=t;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,5000)}
+addEventListener("keydown",e=>{if(e.key!=="v"&&e.key!=="V")return;if(/input|textarea|select/i.test(e.target.tagName))return;
+ const all=voices();if(!all.length){vToast("No voices found on this browser");return}
+ const cur=pickVoice(),i=all.findIndex(v=>v.name===cur?.name),nx=all[(i+1)%all.length];LS.set(VKEY,nx.name);
+ vToast("Voice "+(all.indexOf(nx)+1)+" of "+all.length+": "+nx.name.replace(/ - English.*$/,"").replace(/^Microsoft /,"")+"  (press V for the next one)");
+ speakNow("Ladies and gentlemen, Danny Thomas, perm placement, worth five thousand pounds.",nx,1)},true);
 
 window.claude={use:async n=>{if(n==="db"){await ready;return db}if(n==="tts")return tts;return null}};
 })();
