@@ -2003,7 +2003,7 @@ Object.assign(R,{permpipe:rPermPipe});{const st=document.createElement("style");
 
 /* priority screens (Jay, 23 Nov): Temp Board and Interviews come round after every couple of screens and stay 4x as long */
 BOARDS.length=0;BOARDS.push("board","ivs");
-DUR.board=DUR.ivs=()=>4*(+S.settings.seconds||15);
+DUR.board=DUR.ivs=DUR.jobs=()=>4*(+S.settings.seconds||15); /* Live Jobs stays up as long as the Temp Board (Jay, 2 Dec) */
 /* TV mode (#tv): sound on without a tap (needs the kiosk autoplay setting), no on-screen buttons, no Manage panel */
 if(location.hash==="#tv"){sound=true;try{ac=new AudioContext();ac.resume()}catch(_){}const st=document.createElement("style");st.textContent="#ctl,#adm{display:none!important}";document.head.appendChild(st);addEventListener("click",()=>{try{ac&&ac.resume()}catch(_){}},{once:true});const goFS=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})};goFS();addEventListener("click",goFS);addEventListener("keydown",goFS);document.addEventListener("fullscreenchange",fit)}
 /* boot */
