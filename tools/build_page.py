@@ -29,4 +29,6 @@ if i < 0:
 src = src[:i] + "<script>\n" + shim + "\n</script>\n" + src[i:]
 
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(src)
+import hashlib, json
+json.dump({"v": hashlib.sha256(src.encode()).hexdigest()[:16]}, open(os.path.join(ROOT, "version.json"), "w"))
 print(f"index.html written ({len(src)//1024} KB, {n} asset links rewired)")

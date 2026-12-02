@@ -1060,6 +1060,10 @@ addEventListener("keydown",e=>{if(e.key!=="v"&&e.key!=="V")return;if(/input|text
  vToast("Voice "+(all.indexOf(nx)+1)+" of "+all.length+": "+nx.name.replace(/ - English.*$/,"").replace(/^Microsoft /,"")+"  (press V for the next one)");
  speakNow("Ladies and gentlemen, Danny Thomas, perm placement, worth five thousand pounds.",nx,1)},true);
 
+
+/* ---- self-update: when a new version of the page is published, reload overnight (22:00-05:00) ---- */
+(()=>{let base=null;const chk=async()=>{try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).v;
+ if(base==null){base=v;return}if(v!==base){const h=new Date().getHours();if(h>=22||h<5||location.hash==="#update")location.reload()}}catch(_){}};chk();setInterval(chk,600000)})();
 window.claude={use:async n=>{if(n==="db"){await ready;return db}if(n==="tts")return tts;return null}};
 })();
 
