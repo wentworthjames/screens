@@ -96,7 +96,7 @@ const VKEY="wjs-voice";
 const vScore=v=>{const n=v.name.toLowerCase(),l=(v.lang||"").toLowerCase();let s=0;
  if(!l.startsWith("en"))return -1;if(l==="en-gb")s+=40;
  if(/natural/.test(n))s+=100;if(/online/.test(n))s+=20;if(/google/.test(n))s+=60;
- if(/(ryan|thomas|sonia|libby|maisie|male)/.test(n))s+=8;
+ if(/ryan/.test(n))s+=12;else if(/(sonia|thomas|libby|maisie|male)/.test(n))s+=8;
  if(/microsoft (george|hazel|susan|david|zira|mark)\b/.test(n)&&!/online|natural/.test(n))s-=50;
  if(v.localService===false)s+=5;return s};
 const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>vScore(v)>=0).sort((a,c)=>vScore(c)-vScore(a))}catch(_){return[]}};
