@@ -92,7 +92,7 @@ def do_snapshot(path, extra_docs=()):
     body = {"snap": snap, "assetKey": base64.b64encode(asset_key()).decode(),
             "builtAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
     day = int(datetime.datetime.now(ZoneInfo("Europe/London")).strftime("%d"))
-    if day >= 26:  # screens that are open roll over to next month's password by themselves
+    if day >= 22:  # screens that are open roll over to next month's password by themselves
         body["next"] = {"month": next_month(m), "password": password(next_month(m))}
     write("data.enc", seal_with_password(password(m), json.dumps(body).encode(), m))
     print(f"data.enc written for {m} ({len(json.dumps(snap))} bytes of data)")
