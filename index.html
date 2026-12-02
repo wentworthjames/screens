@@ -1551,17 +1551,17 @@ function rPermDesk(){const el=$("#pdesk");if(!el)return;const pc=S.pc,cm=new Dat
  if(!pc&&!S.bill){el.innerHTML='<div class="p empty">Waiting for billings…</div>';return}
  const pY=k=>pc?pc.people[k]?.pY||0:(S.bill.people.find(x=>x.key===k)?.perm||0),pM=k=>pc?pc.people[k]?.perm[cm]||0:0;
  const tot=pc?ks.reduce((a,k)=>a+pY(k),0):S.bill.perm,mTot=ks.reduce((a,k)=>a+pM(k),0),months=Array(12).fill(0);if(pc)ks.forEach(k=>pc.people[k].perm.forEach((v,i)=>months[i]+=v));
- const fees=(S.deals||[]).filter(d=>/perm/i.test(d.type||"")),avg=fees.filter(f=>+f.value).length?fees.filter(f=>+f.value).reduce((a,f)=>a+ +f.value,0)/fees.filter(f=>+f.value).length:0;
+ const pdF=(S.pd||[]).filter(d=>d.fee>0).slice().sort((a,c)=>(c.deal||0)-(a.deal||0)).map(d=>({what:d.cand+" · "+d.client,who:d.split[0]?.k,at:d.deal?+d.deal:Date.now(),value:d.fee,split:d.split})),fees=pdF.length?pdF:(S.deals||[]).filter(d=>/perm/i.test(d.type||"")),avg=fees.filter(f=>+f.value).length?fees.filter(f=>+f.value).reduce((a,f)=>a+ +f.value,0)/fees.filter(f=>+f.value).length:0;
  const best=Math.max(...months),bestI=months.indexOf(best),rk=ks.filter(k=>pY(k)>0).sort((a,c)=>pY(c)-pY(a)),mxp=Math.max(1,...rk.map(pY));
  const order=[rk[1],rk[0],rk[2]].filter(Boolean),pos=k=>rk.indexOf(k)+1;
  const mx=Math.max(1,...months)*1.12;
  el.innerHTML=`<div class="pd">
   <div class="p pdH rise"><div><div class="k">Perm fees · ${new Date().getFullYear()} so far</div><div class="big num" id="pdT" style="margin-top:18px">£0</div></div>
-   <div class="lst pwin rise d1">${fees.slice(0,3).map(f=>`<div class="it" style="--mc:#dfe5ee"><div style="min-width:0"><b>${esc(f.what||"")}</b><small>${esc(P[f.who]?.short||"")} · ${ago(f.at)}</small></div><div class="v">${+f.value?kk(+f.value):""}</div></div>`).join("")||'<div class="empty">Log perm wins in Manage and they land here.</div>'}</div>
+   <div class="lst pwin rise d1">${fees.slice(0,3).map(f=>`<div class="it" style="--mc:#dfe5ee"><div style="min-width:0"><b>${esc(f.what||"")}</b><small>${esc(f.split?f.split.map(s=>P[s.k]?.short).join(" & "):(P[f.who]?.short||""))} · ${ago(f.at)}</small></div><div class="v">${+f.value?kk(+f.value):""}</div></div>`).join("")||'<div class="empty">Add perm deals to the Perm Deals tab and they land here.</div>'}</div>
    <div class="tiles" style="grid-template-columns:1fr 1fr;gap:14px">
     <div class="tile rise d1"><span>${MON[cm]} so far</span><b class="num">${kk(mTot)}</b><small>${mTot?"perm fees landed":"first fee of the month is up for grabs"}</small></div>
     <div class="tile rise d2"><span>Best month</span><b class="num">${best?kk(best):"—"}</b><small>${best?MON[bestI]:""}</small></div>
-    <div class="tile rise d3"><span>Average fee</span><b class="num">${avg?kk(avg):"—"}</b><small>${fees.length?fees.length+" logged as wins":"log perm wins in Manage"}</small></div>
+    <div class="tile rise d3"><span>Average fee</span><b class="num">${avg?kk(avg):"—"}</b><small>${fees.length?"across "+fees.length+" deals":"no perm deals yet"}</small></div>
     <div class="tile rise d4"><span>Perm share</span><b class="num">${S.bill&&S.bill.ytd?Math.round(tot/S.bill.ytd*100)+"%":"—"}</b><small>of all billings</small></div>
    </div></div>
   <div class="g" style="grid-template-rows:minmax(0,1.1fr) minmax(0,1fr);min-height:0">
@@ -1961,7 +1961,7 @@ function pdNums(){const now=new Date(),y=now.getFullYear(),m=now.getMonth(),inM=
  S.pd.forEach(d=>d.split.forEach(({k,s})=>{const f=d.fee*s,p=per[k];if(!p)return;if(inM(d.deal)){p.bM+=f;bM+=f}if(inY(d.deal))p.bY+=f;if(inM(d.invd)){p.iM+=f;iM+=f}if(inY(d.invd))p.iY+=f;if(!d.invd){p.bank+=f;bank+=f;if(d.start&&d.start<=now)due+=f}}));
  return {per,bM,iM,bank,due,banked:S.pd.filter(d=>!d.invd).sort((a,c)=>(a.start||9e15)-(c.start||9e15))}}
 function rPermPipe(){const el=$("#permpipe");if(!el)return;if(!S.pd.length){el.innerHTML='<div class="p empty">Waiting for the Perm Deals tab…</div>';return}
- const N=pdNums(),now=new Date(),cm=MON[now.getMonth()],rows=Object.keys(P).filter(k=>N.per[k].bY||N.per[k].iY).sort((a,c)=>N.per[c].bY-N.per[a].bY);
+ const N=pdNums(),now=new Date(),cm=MON[now.getMonth()],yr=k=>S.pc?(S.pc.people[k]?.pY||0):(S.bill?.people.find(x=>x.key===k)?.perm||0),rows=Object.keys(P).filter(k=>yr(k)||N.per[k].bank||N.per[k].bM||N.per[k].iM).sort((a,c)=>yr(c)-yr(a));
  const days=d=>d?Math.ceil((d-now)/864e5):null;
  el.innerHTML=`<div class="g" style="grid-template-rows:auto 1fr">
   <div class="kstrip rise" style="grid-template-columns:repeat(2,1fr)">
@@ -1970,8 +1970,8 @@ function rPermPipe(){const el=$("#permpipe");if(!el)return;if(!S.pd.length){el.i
 </div>
   <div class="g" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:0">
    <div class="p rise d1"><div class="k">By consultant · ${now.getFullYear()} · splits included</div>
-    <div class="ppH"><span></span><span></span><span>Billed ${cm}</span><span>Invoiced ${cm}</span><span>Billed year</span><span>Invoiced year</span></div>
-    ${rows.map(k=>{const p=P[k],x=N.per[k];return `<div class="ppR">${face(k,48,17)}<b>${esc(p.short)}</b><span class="num">${x.bM?kk(x.bM):"–"}</span><span class="num gr">${x.iM?kk(x.iM):"–"}</span><span class="num">${kk(x.bY)}</span><span class="num gr">${kk(x.iY)}</span></div>`}).join("")}</div>
+    <div class="ppH"><span></span><span></span><span>Billed ${cm}</span><span>Invoiced ${cm}</span><span>Perm fees ${now.getFullYear()}</span><span>Still to invoice</span></div>
+    ${rows.map(k=>{const p=P[k],x=N.per[k];return `<div class="ppR">${face(k,48,17)}<b>${esc(p.short)}</b><span class="num">${x.bM?kk(x.bM):"–"}</span><span class="num gr">${x.iM?kk(x.iM):"–"}</span><span class="num">${yr(k)?kk(yr(k)):"–"}</span><span class="num gr">${x.bank?kk(x.bank):"–"}</span></div>`}).join("")}<div class="ppNote">Perm fees ${now.getFullYear()}: every perm fee this year, from the billings sheet. Still to invoice: deals agreed but the candidate hasn't started yet.</div></div>
    <div class="p rise d2" style="display:flex;flex-direction:column;min-height:0"><div class="k">Due to start · countdown</div>
     <div style="margin-top:10px;overflow:hidden">${N.banked.slice(0,6).map(d=>{const dd=days(d.start),who2=d.split.map(s=>P[s.k]?.short).join(" & ");return `<div class="bkR"><div class="bkD ${dd!=null&&dd<=0?"due":""}"><b class="num">${dd==null?"TBC":dd<=0?"NOW":dd}</b><small>${dd==null?"start date":dd<=0?"invoice due":"days to go"}</small></div><div style="min-width:0;flex:1"><b>${esc(d.cand)}</b><small>${esc(d.client)} · ${esc(who2)}${d.start?" · starts "+d.start.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):""}</small></div><b class="num" style="font-size:28px">${kk(d.fee)}</b></div>`}).join("")||'<div class="empty">Nothing waiting to start.</div>'}</div></div>
   </div></div>`}
@@ -1979,7 +1979,7 @@ function pdWatch(list){const fresh=!ls.get("pd-init");list.forEach(d=>{const key
  if(was!==st){ls.set(key,st);if(!fresh&&booted){const k=d.split[0].k,two=d.split.length>1?" · split with "+P[d.split[1].k]?.short:"";
   if(st==="deal"&&!was)celebrate({who:k,walk:true,kicker:"PERM PLACEMENT",text:`${d.cand} · ${d.client}${two}`,value:Math.round(d.fee)});
   else if(st==="inv")celebrate({who:k,kicker:"STARTED · INVOICE RAISED",text:`${d.cand} has started at ${d.client}`,value:Math.round(d.fee)})}}});ls.set("pd-init","1")}
-Object.assign(R,{permpipe:rPermPipe});Object.assign(names,{permpipe:"Perm Deals (billed v invoiced)"});
+Object.assign(R,{permpipe:rPermPipe});{const st=document.createElement("style");st.textContent=".ppNote{margin-top:18px;font-size:14px;line-height:1.5;color:var(--silver)}";document.head.appendChild(st)}Object.assign(names,{permpipe:"Perm Deals (billed v invoiced)"});
 
 /* priority screens (Jay, 23 Nov): Temp Board and Interviews come round after every couple of screens and stay 4x as long */
 BOARDS.length=0;BOARDS.push("board","ivs");
