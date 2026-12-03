@@ -1,8 +1,7 @@
-<!doctype html><html><head>
-<meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WJ Hub</title>
@@ -217,6 +216,10 @@ body.power #screens{top:174px}
 .ivu .dt b{font-size:28px;font-weight:900;line-height:1}.ivu .dt span{font-size:11px;letter-spacing:.16em;color:var(--silver);font-weight:700}
 .ivt{font-size:13px;font-weight:800;letter-spacing:.1em;padding:7px 12px;border-radius:99px;border:1px solid var(--line);color:var(--silver);text-transform:uppercase}.ivt.on{background:var(--c);color:#071528;border-color:transparent}
 .more{font-size:12px;color:var(--silver);font-weight:700}
+.ivlg{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--silver);letter-spacing:.06em}.ivlg i{width:10px;height:10px;border-radius:3px}
+#ivN .ivTot{grid-column:1/-1}#ivN .ivTot b{font-size:76px}
+.ivDiv{display:flex;flex-direction:column;gap:12px;margin-top:14px}.ivDr{display:grid;grid-template-columns:150px 1fr 40px;gap:14px;align-items:center;font-size:16px;font-weight:600}.ivDr b{text-align:right;font-size:22px}
+.ivDr.tot{border-top:1px solid var(--line);padding-top:12px;font-weight:800;color:#fff}.ivDr .pb i{transition:none}
 /* board */
 .tcol{display:flex;flex-direction:column;min-height:0}
 .th{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:12px;color:var(--n1)}
@@ -721,6 +724,7 @@ span.stk,.lb .nm span.stk{width:auto!important;height:auto!important;max-width:n
 #cel .ribbon{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);padding:14px 36px;border-radius:99px;background:rgba(255,215,106,.14);border:1px solid rgba(255,215,106,.5);font-size:26px;font-weight:600;color:var(--ice);opacity:0;animation:pop .6s 5s both;white-space:nowrap}
 #cel .ribbon span{color:#ffd76a;font-weight:800}#cel .ribbon b{color:#fff;font-weight:900;margin-left:8px}
 #fw{position:absolute;inset:0;pointer-events:none}
+#cel .who.teamH{font-size:170px;max-width:1700px;line-height:.95}
 /* monthly leaderboard */
 .ml{flex:1;display:flex;flex-direction:column;gap:10px;margin-top:18px;min-height:0}
 .mlr{display:grid;grid-template-columns:270px repeat(12,minmax(0,1fr)) 120px 150px;gap:8px;align-items:stretch;flex:1;min-height:0}
@@ -756,7 +760,7 @@ span.stk,.lb .nm span.stk{width:auto!important;height:auto!important;max-width:n
     </div>
   </header>
 
-  <div id="power">POWER HOUR <b id="phT">60:00</b> PHONES UP · CVs OUT</div>
+  <div id="power"><span>POWER HOUR</span><b id="phT">60:00</b><span>LEFT · HEADS DOWN, EVERY CALL COUNTS</span></div>
   <div id="screens">
     <!-- BRIEF -->
     <section class="screen" data-id="brief" data-t="Morning Briefing" data-s="Today's focus">
@@ -835,10 +839,10 @@ span.stk,.lb .nm span.stk{width:auto!important;height:auto!important;max-width:n
     <section class="screen" data-id="permpipe" data-t="Perm Deals" data-s="Billed when agreed · invoiced when they start"><div id="permpipe" style="height:100%"></div></section>
 
     <!-- INTERVIEWS -->
-    <section class="screen" data-id="ivs" data-t="Interviews" data-s="This month at a glance">
+    <section class="screen" data-id="ivs" data-t="Interviews" data-s="All divisions · this month">
       <div class="g" style="grid-template-columns:1fr 470px">
         <div class="p rise" style="display:flex;flex-direction:column;gap:8px"><div class="row" style="justify-content:space-between"><div class="k" id="ivK">Interviews</div><div class="row" id="ivTabs" style="gap:8px"></div></div><div id="ivCal" style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:0;margin-top:6px"></div></div>
-        <div class="g" style="grid-template-rows:auto 1fr"><div class="kstrip rise d1" id="ivN" style="grid-template-columns:repeat(3,1fr)"></div><div class="p rise d2" id="ivSide" style="overflow:hidden"></div></div>
+        <div class="g" style="grid-template-rows:auto 1fr"><div class="kstrip rise d1" id="ivN" style="grid-template-columns:1fr 1fr"></div><div class="p rise d2" id="ivSide" style="overflow:hidden"></div></div>
       </div>
     </section>
     <section class="screen" data-id="jobs" data-t="Live Jobs" data-s="Running sheet · every live vacancy"><div id="jobs" style="height:100%"></div></section>
@@ -1149,7 +1153,7 @@ function rHead(){const t=S.temp,b=S.bill,tg=S.targets||{};
   $("#hDue").innerHTML=`<div class="k" style="margin-bottom:8px">Starters due · get them out working</div>`+(due.length?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 22px">${due.slice(0,8).map(r=>`<div class="row" style="gap:10px;padding:7px 0;border-bottom:1px solid var(--line)"><i style="width:9px;height:9px;border-radius:50%;background:${(P[r.team]||P.jay).hex};flex:none"></i><b style="font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.cand)}</b><span style="color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.client)}</span></div>`).join("")}</div>${due.length>8?`<div class="sub" style="font-size:14px">+${due.length-8} more</div>`:""}`:`<div class="sub">Everyone booked is out working</div>`)}
  if(b){const cm=new Date().getMonth(),row=b.months[cm]||{by:{},total:0},keys=b.cols.map(c=>c.key),mx=Math.max(1,...keys.map(k=>row.by[k]||0));
   $("#hMk").textContent=MON[cm]+" · team billings so far";count($("#hM"),row.total||0);
-  $("#hMb").innerHTML=keys.filter(k=>row.by[k]).map(k=>`<div class="row" style="gap:12px;margin-top:10px"><span style="width:84px;font-weight:700;font-size:16px">${P[k].short}</span><div class="pb" style="flex:1;height:12px"><i style="background:${P[k].hex}" data-w="${row.by[k]/mx*100}"></i></div><b class="num" style="width:84px;text-align:right;font-size:18px">${kk(row.by[k])}</b></div>`).join("")||'<div class="sub">First deal of the month is up for grabs</div>';
+  $("#hMb").innerHTML=keys.filter(k=>row.by[k]).map(k=>`<div class="row" style="gap:12px;margin-top:10px"><span style="width:84px;font-weight:700;font-size:16px">${P[k].short}</span><div class="pb" style="flex:1;height:12px"><i style="background:${P[k].hex}" data-w="${row.by[k]/mx*100}"></i></div><b class="num" style="width:84px;text-align:right;font-size:18px">${kk(row.by[k])}</b></div>`).join("")||`<div class="sub">${b.months[cm-1]?.total?`${tcase(MON[cm-1])} finished on <b style="color:#fff">${kk(b.months[cm-1].total)}</b>. `:""}First deal of the month is up for grabs.</div>`;
   raf2(()=>$$("#hMb .pb i").forEach(i=>i.style.width=i.dataset.w+"%"))}
  const wk=S.deals.filter(d=>Date.now()-(d.at||0)<7*864e5);count($("#hWn"),wk.length,x=>Math.round(x));
  $("#hWl").innerHTML=wk.slice(0,3).map(d=>`<div class="row" style="gap:12px;padding:8px 0;border-bottom:1px solid var(--line)"><i style="width:9px;height:9px;border-radius:50%;background:${(P[d.who]||P.jay).hex};flex:none"></i><b style="font-size:17px">${esc(P[d.who]?.short||"")}</b><span style="color:var(--mute);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.type)} · ${esc(d.what||"")}</span>${d.value?`<b class="num" style="margin-left:auto;color:var(--sky);font-size:18px">${kk(+d.value)}</b>`:""}</div>`).join("")||'<div class="sub">Log a win from Manage and watch the screen light up</div>'}
@@ -1268,7 +1272,7 @@ function rChal(){setTimeout(qr,50);const live=S.chals.filter(c=>!c.end||new Date
 function rTicker(){const bits=[],t=S.temp,b=S.bill,L=(l,h)=>`<i class="tkl">${l}</i>${h}`;
  {const td=ymd(new Date()),ti=(S.ivs||[]).filter(v=>v.date===td&&v.status!=="cancelled");if(ti.length)bits.push(L("Interviews today",ti.map(v=>`<b>${esc(ivFmtT(v.time))}</b> ${esc(v.cand)} at ${esc(v.client)}`).join(" · ")))}
  (S.shouts||[]).slice(0,2).forEach(x=>bits.push(L("Shout-out",`<b>${esc(pick(x.who).short)}</b> ${esc(x.text)}`)));
- const ph=powerToday();if(ph)bits.push(L("Power Hour",`Today <b>${ph.label}</b> · phones up, CVs out`));
+ const ph=powerToday();if(ph)bits.push(L("Power Hour",`Today <b>${ph.label}</b> · heads down, every call counts`));
  S.deals.slice(0,4).forEach(d=>bits.push(L("Win",`<b>${esc(P[d.who]?.short||"")}</b> ${esc((d.type||"").toLowerCase())}${d.what?" · "+esc(d.what):""}${d.value?` <b>${kk(+d.value)}</b>`:""}`)));
  if(t){const lead=[...t.teams].sort((a,c)=>c.tot.weekly-a.tot.weekly)[0];if(lead)bits.push(L("Weekly race",`<b>${esc(tname(lead))}</b> leads on <b>${gbp(lead.tot.weekly)}</b>`));
   bits.push(L("Temp board",`<b>${t.kpi.temps}</b> temps out · <b>${gbp(t.kpi.w)}</b> weekly margin`));
@@ -1318,7 +1322,7 @@ const Q=[];let celOn=false;
 function celebrate(c){Q.push(c);if(!celOn)nextCel()}
 function nextCel(){const c=Q.shift();if(!c){celOn=false;stopTrack();return}celOn=true;const p=pick(c.who),walk=!!c.walk&&c.who in P,ph=walk&&photo(c.who);
  $("#celSw").style.background=p.hex;$("#cel .bg").style.background=`radial-gradient(900px 600px at 50% 45%,${p.hex}55,transparent 70%),#071528`;
- $("#celBox").innerHTML=walk?`<div class="wo">${ph?`<div class="woPh" style="background-image:url(${ph});--c:${p.hex}"></div>`:`<div class="woPh ini" style="--c:${p.hex}">${p.ini}</div>`}<div class="woR"><div class="kk">${esc(c.kicker||"NEW WIN")}</div><div class="who" style="color:#fff">${esc(p.name)}</div><div class="what">${esc(c.text||"")}</div>${c.value?`<div class="amt num" style="color:${p.hex}">${gbp(c.value)}</div>`:""}${tape(c.who)}</div></div>`:`<div class="kk">${esc(c.kicker||"NEW WIN")}</div><div class="who" style="color:${p.hex}">${esc(p.short)}</div><div class="what">${esc(c.text||"")}</div>${c.value?`<div class="amt num">${gbp(c.value)}</div>`:""}`;
+ $("#celBox").innerHTML=walk?`<div class="wo">${ph?`<div class="woPh" style="background-image:url(${ph});--c:${p.hex}"></div>`:`<div class="woPh ini" style="--c:${p.hex}">${p.ini}</div>`}<div class="woR"><div class="kk">${esc(c.kicker||"NEW WIN")}</div><div class="who" style="color:#fff">${esc(p.name)}</div><div class="what">${esc(c.text||"")}</div>${c.value?`<div class="amt num" style="color:${p.hex}">${gbp(c.value)}</div>`:""}${tape(c.who)}</div></div>`:`<div class="kk">${esc(c.kicker||"NEW WIN")}</div><div class="who${c.who==="team"?" teamH":""}" style="color:${p.hex}">${esc(c.title||(c.who==="team"?"The Team":p.short))}</div><div class="what">${esc(c.text||"")}</div>${c.value?`<div class="amt num">${gbp(c.value)}</div>`:""}`;
  const lg=p.brand&&logo(p.brand)||logo("group");$("#celLogo").style.display=lg?"":"none";if(lg)$("#celLogo").src=lg;
  const el=$("#cel");el.classList.remove("on","walk");void el.offsetWidth;el.classList.add("on");el.classList.toggle("walk",walk);el.style.setProperty("--wc",p.hex);if(walk)playWalk(c.who);else horn();confetti(p.hex);setTimeout(()=>say(c.say||(walk?["Ladies and gentlemen",p.name,c.kicker?.toLowerCase(),c.text,c.value?"worth "+gbp(c.value):""]:[p.short==="Team"?"":p.short,c.kicker?.toLowerCase(),c.text,c.value?"worth "+gbp(c.value):""]).filter(Boolean).join(". ")),walk?1800:1200);
  setTimeout(()=>{el.classList.remove("on","walk");stopTrack();setTimeout(nextCel,500)},walk?((+c.value>=2500||/PERM|PLACEMENT/i.test(c.kicker||""))?19000:14000):8500)}
@@ -1413,7 +1417,7 @@ function rMonth(){const b=S.bill,el=$("#mr");if(!b){el.innerHTML='<div class="em
   return `<div class="mrow rise d${i+1}"><div class="row" style="gap:18px">${face(r.k,72,28)}<div><b style="font-size:32px;font-weight:800;display:block;line-height:1">${p.name}</b><span style="font-size:13px;color:var(--silver);letter-spacing:.2em;font-weight:700">${beat?(r.target?"ON PACE FOR TARGET":"ON PACE TO BEAT "+(MON[m-1]||"LAST MONTH")):(goal?kk(Math.max(0,goal-r.mtd))+" TO "+(r.target?"TARGET":"BEAT "+(MON[m-1]||"")):"")}</span></div></div>
   <div class="mtrack"><div class="mfill" style="background:${p.hex}" data-w="${r.mtd/mx*100}"></div><div class="mproj" style="border-color:${p.hex}" data-w="${r.proj/mx*100}"></div>
   ${r.last?`<div class="mmark" style="left:${r.last/mx*100}%"><span>${MON[m-1]||""} ${kk(r.last)}</span></div>`:""}${r.target?`<div class="mmark tg" style="left:${r.target/mx*100}%"><span>TARGET ${kk(r.target)}</span></div>`:""}</div>
-  <div style="text-align:right"><div class="sm num">${kk(r.mtd)}</div><div style="font-size:13px;color:var(--silver);letter-spacing:.14em;font-weight:700;margin-top:6px">ON PACE FOR <b style="color:#fff">${kk(r.proj)}</b></div></div></div>`}).join("")||'<div class="empty">First deal of the month is up for grabs</div>';
+  <div style="text-align:right">${r.mtd?`<div class="sm num">${kk(r.mtd)}</div><div style="font-size:13px;color:var(--silver);letter-spacing:.14em;font-weight:700;margin-top:6px">ON PACE FOR <b style="color:#fff">${kk(r.proj)}</b></div>`:`<div class="sm num" style="color:var(--mute)">£0</div><div style="font-size:13px;color:var(--silver);letter-spacing:.14em;font-weight:700;margin-top:6px">FIRST FEE STILL TO COME</div>`}</div></div>`}).join("")||'<div class="empty">First deal of the month is up for grabs</div>';
  raf2(()=>{$$("#mr .mfill,#mr .mproj").forEach(f=>f.style.width=f.dataset.w+"%")})}
 
 /* briefing (morning) / wrap-up (Friday afternoon) */
@@ -1433,7 +1437,7 @@ function rBrief(){const mode=briefMode()||"brief",t=S.temp,b=S.bill,el=$("#brief
   ["target","Weekly target",pct+"%",K.w?gbp(Math.max(0,(K.target||0)-K.w))+" to go":""],
   ["clock","Starters due",String(due),due?"get them out working today":"everyone's out working"],
   ["cal",`${MON[m]} working days left`,String(left),b?kk(b.months[m]?.total||0)+" billed so far":""],
-  ["bolt","Power Hour",ph?ph.label:"Not today",ph?"phones up, CVs out":"set days in Manage"]];
+  ["bolt","Power Hour",ph?ph.label:"Not today",ph?"heads down, every call counts":"set days in Manage"]];
  el.innerHTML=`<div class="p hero rise" style="grid-column:1/5;display:flex;align-items:center;justify-content:space-between;padding:40px 60px"><div><div class="k">${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</div><div class="big" style="font-size:128px;margin-top:16px;white-space:nowrap">${greet}</div></div>${logo("lion")?`<img src="${logo("lion")}" alt="" style="height:220px;opacity:.9">`:""}</div>`+
   tiles.map((x,i)=>`<div class="p rise d${i+1}" style="display:flex;flex-direction:column"><div class="icn">${ico(x[0],30)}</div><div class="k" style="margin-top:14px">${esc(x[1])}</div><div class="mid num" style="margin-top:14px">${esc(x[2])}</div><div class="sub">${esc(x[3])}</div></div>`).join("")}
 
@@ -1443,7 +1447,7 @@ let phWas=false;
 function powerTick(){const ph=powerToday(),el=$("#power");if(!ph){el.classList.remove("on");phWas=false;return}
  const d=new Date(),[sh,sm]=ph.st.split(":").map(Number),[eh,em]=ph.en.split(":").map(Number),s=new Date(d),e=new Date(d);s.setHours(sh,sm,0,0);e.setHours(eh,em,0,0);
  const on=d>=s&&d<e;el.classList.toggle("on",on);
- if(on){const ms=e-d,mm=Math.floor(ms/60000),ss=Math.floor(ms/1000)%60;$("#phT").textContent=`${mm}:${String(ss).padStart(2,"0")}`;if(!phWas)celebrate({who:"team",kicker:"⚡ POWER HOUR",text:`Starts now · until ${ph.en} · phones up, CVs out`,say:"Power hour starts now. Phones up, CVs out!"})}
+ if(on){const ms=e-d,mm=Math.floor(ms/60000),ss=Math.floor(ms/1000)%60;$("#phT").textContent=`${mm}:${String(ss).padStart(2,"0")}`;if(!phWas)celebrate({who:"team",title:"Power Hour",kicker:"STARTS NOW · UNTIL "+ph.en,text:"Heads down, phones on. Every call counts.",say:"Power hour starts now. Heads down, every call counts!"})}
  phWas=on}
 setInterval(powerTick,1000);
 
@@ -1455,7 +1459,7 @@ async function say(text){if(!sound||!text)return;try{tts=tts||await claude.use("
 const ls={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
 function isoWeek(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+"-W"+String(Math.ceil(((t-y)/864e5+1)/7)).padStart(2,"0")}
 function milestones(){const t=S.temp;if(!t)return;checkBadges();r200Steps();checkStreaks();const K=t.kpi,wk=isoWeek(),pct=K.target?K.w/K.target:0;
- [[.5,"Halfway there"],[.75,"Three quarters of the way"],[1,"WEEKLY TARGET SMASHED"]].forEach(([th,txt])=>{const key="ms-"+wk+"-"+th;if(pct>=th&&!ls.get(key)){ls.set(key,"1");if(booted)celebrate({who:"team",kicker:th===1?"🎯 TARGET HIT":"TEAM MILESTONE",text:`${txt} · ${gbp(K.w)} of ${gbp(K.target)} this week`,value:null,say:th===1?"Weekly target smashed! Brilliant work, team.":`${Math.round(th*100)} percent of the weekly target. Keep going!`})}});
+ [[.5,"Halfway there"],[.75,"Three quarters of the way"],[1,"Weekly target smashed"]].forEach(([th,txt])=>{const key="ms-"+wk+"-"+th;if(pct>=th&&!ls.get(key)){ls.set(key,"1");if(booted)celebrate({who:"team",title:th===1?"Target hit":Math.round(th*100)+"%",kicker:th===1?"WEEKLY TARGET":"TEAM MILESTONE · "+txt.toUpperCase(),text:`${gbp(K.w)} of ${gbp(K.target)} weekly margin this week`,value:null,say:th===1?"Weekly target smashed! Brilliant work, team.":`${Math.round(th*100)} percent of the weekly target. Keep going!`})}});
  const H=S.hist?.weeks||{};t.teams.forEach(x=>{const prevBest=Math.max(0,...Object.entries(H).filter(([w])=>w!==wk).map(([,v])=>+v[x.key]||0));const key="pb-"+wk+"-"+x.key;
   if(prevBest>0&&x.tot.weekly>prevBest&&!ls.get(key)){ls.set(key,"1");if(booted)celebrate({who:x.key,kicker:"NEW PERSONAL BEST",text:`Best weekly temp margin yet · beats ${gbp(prevBest)}`,value:Math.round(x.tot.weekly),say:`New personal best for ${pick(x.key).short}!`})}})}
 function overtakes(oB,nB){const rk=b=>[...b.people].filter(p=>p.key).sort((a,c)=>c.total-a.total).map(p=>p.key);const o=rk(oB),n=rk(nB);
@@ -1484,10 +1488,10 @@ const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Stri
 const ivStat={confirmed:"",tbc:"TBC",done:"DONE",offer:"OFFER 🎉",declined:"DONE",noshow:"NO SHOW",cancelled:"CANCELLED"};
 function ivChip(v,big){const mk=MK[mkOf(v)],st=ivStat[v.status||"confirmed"]||"";return `<div class="iv ${v.status||""} ${big?"big":""}" style="--c:${mk.hex};background:${mk.bg}"><b>${esc(ivFmtT(v.time))}</b> ${esc(v.cand||"")}<span>${esc(v.client||"")}${ivWho(v).length>1?" · "+esc(ivWhoTxt(v)):""}${v.stage&&v.stage!=="1st"?" · "+esc(v.stage):""}${st?` · <em>${st}</em>`:""}</span></div>`}
 function rInterviews(){const el=$("#ivCal"),side=$("#ivSide"),now=new Date(),y=now.getFullYear(),m=now.getMonth(),today=ymd(now);
- const allL=(S.ivs||[]).filter(v=>v.date&&v.status!=="cancelled"),mks=["all",...Object.keys(MK).filter(k=>allL.some(v=>mkOf(v)===k))],cm=mks[((ivMk%mks.length)+mks.length)%mks.length];
+ const allL=(S.ivs||[]).filter(v=>v.date&&v.status!=="cancelled"),cm="all"; /* Jay, 3 Dec: always the total across all divisions */
  const list=cm==="all"?allL:allL.filter(v=>mkOf(v)===cm);
- $("#ivTabs").innerHTML=["all",...Object.keys(MK)].map(k=>`<span class="ivt ${k===cm?"on":""}" style="--c:${k==="all"?"#5bb8f5":MK[k].hex}">${k==="all"?"All markets":MK[k].short}</span>`).join("");const byDay={};list.forEach(v=>(byDay[v.date]=byDay[v.date]||[]).push(v));Object.values(byDay).forEach(a=>a.sort((x,z)=>(x.time||"").localeCompare(z.time||"")));
- $("#ivK").textContent=now.toLocaleDateString("en-GB",{month:"long",year:"numeric"})+" · "+(cm==="all"?"all interviews":MK[cm].name);
+ {const mm=`${y}-${String(m+1).padStart(2,"0")}`;$("#ivTabs").innerHTML=Object.keys(MK).map(k=>`<span class="ivlg"><i style="background:${MK[k].hex}"></i>${MK[k].short}</span>`).join("")}const byDay={};list.forEach(v=>(byDay[v.date]=byDay[v.date]||[]).push(v));Object.values(byDay).forEach(a=>a.sort((x,z)=>(x.time||"").localeCompare(z.time||"")));
+ $("#ivK").textContent=now.toLocaleDateString("en-GB",{month:"long",year:"numeric"})+" · every division";
  // weeks Mon-Fri covering the month
  const first=new Date(y,m,1),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));const last=new Date(y,m+1,0);
  let html=`<div class="ivh">${["MON","TUE","WED","THU","FRI"].map(d=>`<div>${d}</div>`).join("")}</div>`,d=new Date(start);
@@ -1499,9 +1503,10 @@ function rInterviews(){const el=$("#ivCal"),side=$("#ivSide"),now=new Date(),y=n
  const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));const fri=new Date(mon);fri.setDate(mon.getDate()+4);
  const wk=list.filter(v=>v.date>=ymd(mon)&&v.date<=ymd(fri)),mo=list.filter(v=>v.date.startsWith(`${y}-${String(m+1).padStart(2,"0")}`)),up=list.filter(v=>v.date>=today).sort((a,c)=>(a.date+a.time).localeCompare(c.date+c.time));
  const byWho={};mo.forEach(v=>ivWho(v).forEach(k=>byWho[k]=(byWho[k]||0)+1));const byMk={};allL.filter(v=>v.date.startsWith(`${y}-${String(m+1).padStart(2,"0")}`)).forEach(v=>byMk[mkOf(v)]=(byMk[mkOf(v)]||0)+1);
- $("#ivN").innerHTML=`<div class="ks"><span>This week</span><b class="num">${wk.length}</b></div><div class="ks"><span>${MON[m]}</span><b class="num">${mo.length}</b></div><div class="ks"><span>Offers</span><b class="num">${mo.filter(v=>v.status==="offer").length}</b></div>`;
- side.innerHTML=`<div class="k">Coming up</div>`+(up.slice(0,6).map(v=>{const dd=new Date(v.date+"T12:00");return `<div class="ivu"><div class="dt"><b>${dd.getDate()}</b><span>${dd.toLocaleDateString("en-GB",{weekday:"short"}).toUpperCase()}</span></div>${ivChip(v,true)}</div>`}).join("")||'<div class="empty">No interviews booked yet – let\'s get some in the diary 📅</div>')+
-  (Object.keys(byMk).length?`<div class="k" style="margin-top:20px">${MON[m]} by market</div><div class="row" style="gap:10px;flex-wrap:wrap;margin-top:10px">${Object.entries(byMk).map(([k,n])=>`<span class="pill" style="margin:0;background:${MK[k].bg}"><i class="dot" style="background:${MK[k].hex}"></i>${MK[k].short} ${n}</span>`).join("")}</div>`:"")}
+ const ofs=mo.filter(v=>v.status==="offer").length,dn=mo.filter(v=>v.date<today||v.status==="done").length;
+ $("#ivN").innerHTML=`<div class="ks big2 ivTot"><span>Total · all divisions</span><b class="num">${mo.length}</b><small>interviews in ${now.toLocaleDateString("en-GB",{month:"long"})} · ${dn} done · ${Math.max(0,mo.length-dn)} to come</small></div><div class="ks"><span>This week</span><b class="num">${wk.length}</b><small>Mon to Fri</small></div><div class="ks ${ofs?"live2":""}"><span>Offers</span><b class="num">${ofs}</b><small>${MON[m]} so far</small></div>`;
+ side.innerHTML=`<div class="k">Coming up</div>`+(up.slice(0,4).map(v=>{const dd=new Date(v.date+"T12:00");return `<div class="ivu"><div class="dt"><b>${dd.getDate()}</b><span>${dd.toLocaleDateString("en-GB",{weekday:"short"}).toUpperCase()}</span></div>${ivChip(v,true)}</div>`}).join("")||'<div class="empty">No interviews booked yet – let\'s get some in the diary 📅</div>')+
+  `<div class="k" style="margin-top:22px">${MON[m]} by division</div><div class="ivDiv">${Object.keys(MK).map(k=>{const n=byMk[k]||0,mx=Math.max(1,...Object.values(byMk));return `<div class="ivDr"><span><i class="dot" style="background:${MK[k].hex}"></i>${MK[k].short}</span><div class="pb" style="height:10px"><i style="background:${MK[k].hex};width:${n/mx*100}%"></i></div><b class="num">${n}</b></div>`}).join("")}<div class="ivDr tot"><span>All divisions</span><div></div><b class="num">${mo.length}</b></div></div>`}
 function listIv(){const el=$("#ivL");if(!el)return;const t=ymd(new Date());el.innerHTML=(S.ivs||[]).filter(v=>v.date>=ymd(new Date(Date.now()-14*864e5))).sort((a,c)=>(a.date+a.time).localeCompare(c.date+c.time)).map(v=>`<div class="li"><span>${esc(v.date)} ${esc(ivFmtT(v.time))} · ${esc(v.cand)} · ${esc(v.client)} · ${esc(ivWhoTxt(v))}</span><span style="display:flex;gap:6px"><select data-s="${v.id}" style="width:auto;padding:6px">${Object.keys(ivStat).filter(s=>s!=="declined"||v.status==="declined").map(s=>`<option value="${s}" ${(v.status||"confirmed")===s?"selected":""}>${s}</option>`).join("")}</select><button class="btn ghost" data-x="${v.id}">Remove</button></span></div>`).join("")||'<div class="empty" style="padding:8px">None yet.</div>'}
 
 $("#ivS").onclick=async()=>{if(noDb("#ivM"))return;const cand=$("#ivC").value.trim(),date=$("#ivD").value;if(!cand||!date){msg("#ivM","Add a name and a date.");return}
@@ -1621,10 +1626,10 @@ function rUSA(){const el=$("#mk-us");if(!el)return;const m="us",mk=MK[m],x=MKX[m
    <div class="mkPpl rise d6">${ppl}</div>
   </div>
   <div class="mkC">
-   <div class="p rise d2" style="flex:1.35;display:flex;flex-direction:column;min-height:0"><div class="row" style="justify-content:space-between"><div class="k">Live perm vacancies</div><b class="num" style="font-size:20px;color:${hex}">${jobs.length} open</b></div>
-    ${jobs.length?`<div class="usV">${jobs.slice(0,5).map(j=>`<div class="vac"><div style="min-width:0"><b>${esc(j.title||"Vacancy")}</b><div class="co">${esc(j.company||"")} · <span style="color:var(--mute)">${esc(where(j))}</span></div></div><div class="meta"><span class="sal num">${esc(sal(j))}</span><span class="age">${age(j)} OPEN</span></div></div>`).join("")}</div>${jobs.length>5?`<div class="sub" style="font-size:15px">+${jobs.length-5} more live roles</div>`:""}`:`<div class="empty" style="margin:auto">Live US vacancies from Voyager appear here.</div>`}</div>
-   <div class="p rise d3" style="flex:1;display:flex;flex-direction:column;min-height:0"><div class="row" style="justify-content:space-between"><div class="k">Perm fees by month · ${new Date().getFullYear()}</div></div>
-    ${d.pY?`<div class="bars" id="usb" style="flex:1;gap:12px;padding-top:30px">${d.perm.map((v,i)=>`<div class="bc ${i===cm?"cur":""}"><div class="t num" style="font-size:17px">${v?kk(v):""}</div><div class="stk" data-h="${v/mx*100}"><div style="flex:1;background:linear-gradient(180deg,#fff,${hex})"></div></div><div class="m" style="font-size:12px">${MON[i]}</div></div>`).join("")}</div>`:`<div class="empty" style="margin:auto">The first US placement fee lands here.</div>`}</div>
+   <div class="p rise d2" style="flex:1.35;display:flex;flex-direction:column;min-height:0;overflow:hidden"><div class="row" style="justify-content:space-between"><div class="k">Live perm vacancies</div><b class="num" style="font-size:20px;color:${hex}">${jobs.length} open</b></div>
+    ${jobs.length?`<div class="usV">${jobs.slice(0,d.pY?3:7).map(j=>`<div class="vac"><div style="min-width:0"><b>${esc(j.title||"Vacancy")}</b><div class="co">${esc(j.company||"")} · <span style="color:var(--mute)">${esc(where(j))}</span></div></div><div class="meta"><span class="sal num">${esc(sal(j))}</span><span class="age">${age(j)} OPEN</span></div></div>`).join("")}</div>${jobs.length>(d.pY?3:7)?`<div class="sub" style="font-size:15px">+${jobs.length-(d.pY?3:7)} more live roles</div>`:""}`:`<div class="empty" style="margin:auto">Live US vacancies from Voyager appear here.</div>`}</div>
+   ${d.pY?`<div class="p rise d3" style="flex:1;display:flex;flex-direction:column;min-height:0"><div class="row" style="justify-content:space-between"><div class="k">Perm fees by month · ${new Date().getFullYear()}</div></div>`:""}
+    ${d.pY?`<div class="bars" id="usb" style="flex:1;gap:12px;padding-top:30px">${d.perm.map((v,i)=>`<div class="bc ${i===cm?"cur":""}"><div class="t num" style="font-size:17px">${v?kk(v):""}</div><div class="stk" data-h="${v/mx*100}"><div style="flex:1;background:linear-gradient(180deg,#fff,${hex})"></div></div><div class="m" style="font-size:12px">${MON[i]}</div></div>`).join("")}</div></div>`:""}
   </div>
   <div class="mkR">
    <div class="p rise d3" style="flex:1;min-height:0;overflow:hidden"><div class="row" style="justify-content:space-between"><div class="k">Interviews coming up</div><b class="num" style="font-size:20px;color:${hex}">${ivsM.length} this month</b></div><div class="lst">${d.ivs.slice(0,5).map(v=>`<div class="it"><div style="min-width:0"><b>${esc(v.cand)}</b><small>${esc(v.client||"")}${v.stage&&v.stage!=="1st"?" · "+esc(v.stage):""}${v.status==="offer"?" · OFFER":""}</small></div><div class="v" style="font-size:18px">${new Date(v.date+"T12:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric"})}<small>${esc(ivFmtT(v.time))}</small></div></div>`).join("")||'<div class="empty">Nothing booked yet. Get one in the diary.</div>'}</div></div>
@@ -1727,7 +1732,7 @@ function rBadges(){const el=$("#badges");if(!el)return;if(!S.temp&&!S.bill){el.i
   <div class="p hero rise" style="display:flex;align-items:center;gap:40px;padding:24px 36px"><div class="lvl"><b class="num">${lvl}</b><span>TEAM LEVEL</span></div><div style="flex:1"><div class="row" style="justify-content:space-between"><div class="k">Trophy cabinet</div><b class="num" style="font-size:22px">${on} of ${L.length} unlocked</b></div><div class="pb" style="height:20px;margin-top:14px"><i style="background:linear-gradient(90deg,#ffb020,#ffd76a)" data-w="${on/L.length*100}"></i></div><div class="sub" style="font-size:17px">${L.filter(x=>!x.on).sort((a,c)=>c.p-a.p)[0]?`Closest next: <b style="color:#fff">${L.filter(x=>!x.on).sort((a,c)=>c.p-a.p)[0].t}</b> · ${Math.round(L.filter(x=>!x.on).sort((a,c)=>c.p-a.p)[0].p*100)}% there`:"Every trophy unlocked. Legendary."}</div></div></div>
   <div class="bgrid">${L.map((x,i)=>`<div class="bdg rise d${(i%6)+1} ${x.on?"on":""} ${x.gold?"gold":""}"><div class="bic"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/><circle class="bar" cx="52" cy="52" r="44" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-o="${C*(1-x.p)}" transform="rotate(-90 52 52)"/></svg><div class="bi">${ico(x.i,36)}</div></div><div style="min-width:0"><b>${esc(x.t)}</b><small>${esc(x.d)}</small><div class="bst">${x.on?'<span class="unl">UNLOCKED</span>':`<span class="num">${x.s||x.f(x.v)+" / "+x.f(x.g)}</span>`}</div></div></div>`).join("")}</div></div>`;
  raf2(()=>{$$("#badges .pb i").forEach(i=>i.style.width=i.dataset.w+"%");$$("#badges .bar").forEach(c=>c.style.strokeDashoffset=c.dataset.o)})}
-function checkBadges(){if(!S.temp)return;badgeList().forEach(x=>{const k="bdg-"+x.t;if(x.on&&!ls.get(k)){ls.set(k,booted?String(Date.now()):"1");if(booted)celebrate({who:"team",kicker:"ACHIEVEMENT UNLOCKED",text:x.t+" · "+x.d,say:"Achievement unlocked. "+x.t+"!"})}})}
+function checkBadges(){if(!S.temp)return;badgeList().forEach(x=>{const k="bdg-"+x.t;if(x.on&&!ls.get(k)){ls.set(k,booted?String(Date.now()):"1");if(booted)celebrate({who:"team",title:x.t,kicker:"ACHIEVEMENT UNLOCKED",text:x.d,say:"Achievement unlocked. "+x.t+"!"})}})}
 
 /* ---- phone wars (calls are logged from Manage, one row per tap, so phones never overwrite each other) ---- */
 S.calls=[];
@@ -1818,7 +1823,7 @@ function gapView(d){const tr=teamRates(),g=d.goal;
   <div class="gbar">${seg}<div class="gs gap" style="flex:${Math.max(0,g-tr.reduce((a,r)=>a+r.now,0))}"><span>${gbp(d.gap,2)} to go</span></div></div>
   <div class="gscale"><span>£0</span><span>${gbp(g)}/hr</span></div>
   <div class="gcards">${tr.map(r=>{const p=P[r.k]||P.jay,ch=r.prev!=null?r.now-r.prev:null;return `<div class="gc" style="--tc:${p.hex}">${face(r.k,64,22)}<div style="min-width:0;flex:1"><b>${esc(p.short)}${streakTag(r.k)}</b><small>${r.n} temp${r.n===1?"":"s"} · ${Math.round(r.now/Math.max(1,d.rate)*100)}% of our £/hr</small></div><div class="gn"><b class="num">${gbp(r.now,2)}</b>${ch!=null?`<small class="${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${gbp(Math.abs(ch),2)} on last week</small>`:`<small>/hr</small>`}</div></div>`}).join("")}</div></div>`}
-function r200Steps(){const d=typeof r200Data==="function"&&r200Data();if(!d||!d.rate)return;d.steps.forEach(m=>{const k="r2s-"+m;if(d.rate>=m&&!ls.get(k)){ls.set(k,booted?String(Date.now()):"1");if(booted)celebrate({who:"team",kicker:m>=d.goal?"THE BIG ONE":"NEW MILESTONE",text:`Overall margin passes ${gbp(m)} an hour · ${gbp(d.rate,2)}/hr now`,say:m>=d.goal?`We've hit ${m} pounds an hour. Incredible work, team!`:`Milestone! We've passed ${m} pounds an hour. Next stop, ${m+25}.`})}})}
+function r200Steps(){const d=typeof r200Data==="function"&&r200Data();if(!d||!d.rate)return;d.steps.forEach(m=>{const k="r2s-"+m;if(d.rate>=m&&!ls.get(k)){ls.set(k,booted?String(Date.now()):"1");if(booted)celebrate({who:"team",title:gbp(m)+"/hr",kicker:m>=d.goal?"THE BIG ONE":"NEW MILESTONE",text:`Overall margin passes ${gbp(m)} an hour · ${gbp(d.rate,2)}/hr now`,say:m>=d.goal?`We've hit ${m} pounds an hour. Incredible work, team!`:`Milestone! We've passed ${m} pounds an hour. Next stop, ${m+25}.`})}})}
 
 /* ---------- 2. hot streaks ---------- */
 function dayRun(set){let d=new Date(),n=0;if(!set.has(ymd(d)))d.setDate(d.getDate()-1);for(let i=0;i<40;i++){if(isWd(d)){if(set.has(ymd(d)))n++;else break}d.setDate(d.getDate()-1)}return n}
@@ -2019,4 +2024,3 @@ setInterval(()=>{if(!$("#adm").classList.contains("on"))rTicker()},300000);
 </body>
 </html>
 
-</body></html>
