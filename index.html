@@ -744,6 +744,75 @@ span.stk,.lb .nm span.stk{width:auto!important;height:auto!important;max-width:n
 .bkR{display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}.bkR b{font-size:22px;font-weight:700;display:block}.bkR small{display:block;color:var(--mute);font-size:15px;margin-top:3px}
 .bkD{width:96px;flex:none;text-align:center;padding:10px 0;border-radius:14px;background:rgba(255,176,32,.14);border:1px solid rgba(255,176,32,.4)}.bkD b{font-size:34px!important;font-weight:900!important;color:#ffb020}.bkD small{font-size:11px!important;letter-spacing:.12em;text-transform:uppercase}
 .bkD.due{background:rgba(255,107,107,.15);border-color:rgba(255,107,107,.5)}.bkD.due b{color:#ff6b6b}
+/* ===== v18: 2027 targets screens, billings league table, month target hit ===== */
+.tgS{height:100%;display:flex;flex-direction:column;gap:18px;min-height:0}
+.tgS .lg{align-items:center}.tgS .lg span{display:inline-flex;align-items:center}
+.tgS .lg .mkr{display:inline-block;width:4px;height:20px;border-radius:2px;background:#fff;margin-right:10px}
+.tgS .lg .hal{display:inline-block;width:18px;height:18px;border-radius:50%;border:3px solid #fff;margin-right:10px;box-sizing:border-box;background:none}
+.tgS .lg .sw{display:inline-block;width:18px;height:10px;border-radius:5px;margin-right:8px}
+.tgCards{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;min-height:0}
+.tgCard{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:28px 34px;min-width:0}
+.tgCard.hit{border-color:rgba(255,201,77,.45)}
+.tgHd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.tgHd b{display:block;font-size:30px;font-weight:700;line-height:1.05;letter-spacing:-.01em}.tgHd small{display:block;font-size:15px;font-weight:500;color:var(--mute);margin-top:5px}
+.tgChip{font-size:15px;font-weight:700;padding:7px 14px;border-radius:99px;white-space:nowrap;color:var(--ice);background:rgba(180,190,204,.12)}
+.tgChip.ok{color:#7fe3bf;background:rgba(56,211,159,.14)}.tgChip.hit{color:#ffc94d;background:rgba(255,201,77,.14)}
+.tgRing{position:relative;flex:none}.tgRing svg{display:block}
+.tgRing .l{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.tgPct{font-family:var(--c);font-weight:700;line-height:.9;letter-spacing:0}
+.tgOf{font-size:18px;font-weight:600;color:var(--ice)}
+.tgMu{display:flex;flex-direction:column;gap:10px}
+.tgMu .h{display:flex;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
+.tgBar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(180,190,204,.12)}.tgBar i{display:block;height:100%;width:0;flex:none}
+.tgLeg{display:flex;gap:24px;font-size:17px;font-weight:600}.tgLeg span{display:flex;align-items:center;gap:8px}.tgLeg i{width:10px;height:10px;border-radius:50%;display:block}
+.tgRows{flex:1;display:flex;flex-direction:column;gap:16px;min-height:0}
+.tgRow{flex:1;min-height:0;display:grid;align-items:center;gap:36px;padding:0 34px;position:relative;overflow:hidden}
+.tgRow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tc)}
+.tgCols{display:grid;gap:36px;padding:0 34px;font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--mute);text-transform:uppercase;align-items:end}
+.tgNm b{display:block;font-size:30px;font-weight:700;line-height:1.05}.tgNm small{display:block;font-size:15px;font-weight:500;color:var(--mute);margin-top:5px}
+.tgNm .dt{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:12px;vertical-align:4px}
+.tgQ{display:flex;align-items:center;gap:24px;min-width:0}
+.tgQ .t{min-width:0}.tgQ .t b{font-size:24px;font-weight:700;white-space:nowrap}.tgQ .t b span{font-weight:500;color:var(--mute)}
+.tgQ .t div{font-size:16px;font-weight:500;color:var(--silver);margin-top:6px;white-space:nowrap}.tgQ .t .nt{font-weight:700;color:var(--silver)}.tgQ .t .nt.up{color:#7fe3bf}
+.tgAvg{display:flex;flex-direction:column;gap:11px;padding:18px 22px;border-radius:18px;background:rgba(255,255,255,.045)}
+.tgAvg>div{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;font-weight:500;color:var(--silver)}.tgAvg b{font-size:22px;font-weight:600;color:#fff}
+.tgAvg .nd{border-top:1px solid var(--line);padding-top:10px}.tgAvg .nd b{color:#8fd0fa}.tgAvg small{font-size:14px;color:var(--mute);font-weight:500;margin-top:-6px}
+.tgMons{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;text-align:center}
+.tgM{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tgM .hl{width:84px;height:84px;border-radius:50%;border:3px solid transparent;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.tgM.hit .hl{border-color:#ffc94d}.tgM.cur .hl{border-color:#fff}.tgM.fut{opacity:.35}.tgM.fut .hl{border:2px dashed rgba(180,190,204,.22)}
+.tgM span{font-size:15px;font-weight:700;color:var(--ice);min-height:18px}.tgM.hit span{color:#ffc94d}
+.tgSo{display:flex;flex-direction:column;gap:14px;min-width:0}.tgSo .h{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
+.tgSo .v{display:flex;align-items:baseline;gap:10px;margin-top:6px;white-space:nowrap}.tgSo .v b{font-size:34px;font-weight:700;line-height:1}.tgSo .v span{font-size:15px;font-weight:500;color:var(--silver)}
+.tgSo .tgBar{height:8px;margin-top:8px}.tgSo .bm{font-size:24px;font-weight:700;display:block;margin-top:4px}
+.tgDiv{border-top:5px solid var(--tc);gap:20px;justify-content:flex-start}.tgDiv .tgHd{min-height:66px}
+.tgPart{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:600}.tgPart span{display:flex;align-items:center;gap:10px}.tgPart i{width:12px;height:12px;border-radius:3px;display:block}
+.tgLong{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tgLong>div{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.045)}
+.tgLong .h{display:flex;justify-content:space-between;align-items:baseline}.tgLong .h span{font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--mute)}.tgLong .h b{font-size:22px;font-weight:700}
+.tgLb{position:relative;height:8px;border-radius:4px;background:rgba(180,190,204,.14)}.tgLb i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;width:0}.tgLb em{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:#fff;border-radius:2px}
+.lgT{display:grid;grid-template-columns:130px 380px minmax(0,1fr) 250px 290px;gap:36px;align-items:center;padding:0 34px}
+.lgH{font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}.lgH span:nth-child(n+4){text-align:right}
+.lgR{flex:1;min-height:0;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.lgR.lead{background:rgba(255,201,77,.07);border-color:rgba(255,201,77,.4)}
+.lgPos{display:flex;align-items:center;gap:12px}.lgPos>b{font-family:var(--c);font-size:76px;font-weight:700;line-height:1;color:var(--dim)}.lgR.lead .lgPos>b{color:#ffc94d}
+.lgMv{display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:700}
+.lgW{display:flex;align-items:center;gap:16px;min-width:0}.lgW b{display:block;font-size:30px;font-weight:700;white-space:nowrap}.lgW small{display:block;font-size:15px;font-weight:500;color:var(--mute);margin-top:2px}
+.lgM{display:flex;flex-direction:column;gap:10px;min-width:0}.lgM>b{font-family:var(--c);font-size:58px;font-weight:700;line-height:1}.lgM .tgBar{height:12px;background:rgba(180,190,204,.10)}.lgM>span{font-size:15px;font-weight:500;color:var(--silver)}
+.lgN{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.lgN b{font-size:40px;font-weight:700;line-height:1}.lgN span{font-size:15px;font-weight:500;color:var(--mute)}
+.lgTot{padding:18px 34px;border-radius:20px;background:rgba(0,118,192,.18);border:1px solid rgba(91,184,245,.3)}
+.lgTot b{font-size:30px;font-weight:700}.lgTot .r{text-align:right}
+.hitc{display:grid;grid-template-columns:600px minmax(0,1fr);align-items:center;gap:80px;padding:0 120px 0 110px;width:100%;text-align:left}
+.hitc .tgRing{animation:woIn 1s .2s cubic-bezier(.2,1.4,.4,1) both}
+.hitPh{width:250px;height:250px;border-radius:50%;background-size:cover;background-position:center 20%;display:flex;align-items:center;justify-content:center;font-size:88px;font-weight:800;color:#071528}
+.hitK{display:inline-flex;align-self:flex-start;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,201,77,.16);border:1px solid rgba(255,201,77,.55);color:#ffc94d;font-size:20px;font-weight:800;letter-spacing:.16em;animation:rise .7s .5s both}
+.hitN{font-size:112px;font-weight:800;letter-spacing:-.03em;line-height:.92;animation:slam .7s .7s cubic-bezier(.2,1.6,.4,1) both}
+.hitT{font-size:32px;font-weight:500;color:var(--ice);animation:rise .7s 1.1s both}
+.hitB{display:flex;gap:18px;animation:rise .7s 1.4s both}
+.hitB>div{flex:1;display:flex;flex-direction:column;gap:8px;padding:22px 24px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(180,190,204,.16)}
+.hitB .h{font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--silver)}
+#cel.hitOn .bg{background:radial-gradient(820px 640px at 26% 50%,rgba(255,201,77,.16),transparent 65%),radial-gradient(1200px 800px at 85% 0%,rgba(0,118,192,.30),transparent 60%),linear-gradient(180deg,#0b1f3a 0%,#071528 60%,#050e1c 100%)!important}
+#cel.hitOn .rays{opacity:.35}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
@@ -835,6 +904,7 @@ span.stk,.lb .nm span.stk{width:auto!important;height:auto!important;max-width:n
       </div>
     </section>
 
+    <section class="screen" data-id="mleague" data-t="League Table" data-s="Billings · temp + perm"><div id="mleague" style="height:100%"></div></section>
     <section class="screen" data-id="permd" data-t="Perm Desk" data-s="Perm fees · podium · by month"><div id="pdesk" style="height:100%"></div></section>
     <section class="screen" data-id="permpipe" data-t="Perm Deals" data-s="Billed when agreed · invoiced when they start"><div id="permpipe" style="height:100%"></div></section>
 
@@ -870,6 +940,11 @@ span.stk,.lb .nm span.stk{width:auto!important;height:auto!important;max-width:n
         </div>
       </div>
     </section>
+
+    <section class="screen" data-id="tgmonth" data-t="This Month" data-s="Targets · temp + perm"><div id="tgmonth" style="height:100%"></div></section>
+    <section class="screen" data-id="tgyear" data-t="Quarter and Year" data-s="Targets · quarter and year to date"><div id="tgyear" style="height:100%"></div></section>
+    <section class="screen" data-id="tgseason" data-t="Month by Month" data-s="Targets · every month so far"><div id="tgseason" style="height:100%"></div></section>
+    <section class="screen" data-id="tgdiv" data-t="By Division" data-s="Targets · Engineering &amp; Manufacturing · Construction · USA"><div id="tgdiv" style="height:100%"></div></section>
 
     <!-- CHALLENGES -->
     <section class="screen" data-id="chal" data-t="Challenges & Wins" data-s="Bragging rights">
@@ -916,7 +991,10 @@ span.stk,.lb .nm span.stk{width:auto!important;height:auto!important;max-width:n
     <div class="act"><span class="msg" id="cMs"></span><button class="btn pri" id="cS">Start challenge ⚔️</button></div><div id="cL" style="margin-top:12px"></div>
   </div>
   <div class="pane" id="p-tgt">
-    <div class="n">Monthly billings targets for 2027 (temp margin + perm fees). Quarters and the year add up automatically.</div>
+    <div class="n">Billings targets for 2027 (temp margin + perm fees). Enter one annual figure for each person: the month target is the annual figure ÷ 12 and the quarter ÷ 4. The target screens (This Month, Quarter and Year, Month by Month, By Division) join the TV rotation in 2027 once a target is set.</div>
+    <label>Annual target per person £</label><div class="rw" id="tAn"></div>
+    <label>Division targets £ a year · leave blank to use the consultant's target</label><div class="rw" id="tDv"></div>
+    <div class="n" style="margin-top:20px">Optional: a different target for each month. Leave these blank to spread the annual figure evenly.</div>
     <div style="overflow:auto"><table id="tT"></table></div>
     <div class="rw" style="margin-top:8px"><div><label>Weekly temp sales goal £</label><input id="tS" type="number"></div><div><label>Weekly temp margin goal £</label><input id="tM" type="number"></div><div><label>Margin per hour goal £</label><input id="tH" type="number"></div><div><label>Annual billings target £</label><input id="tA" type="number"></div></div>
     <div class="act"><span class="msg" id="tMs"></span><button class="btn pri" id="tSv">Save targets</button></div>
@@ -1248,7 +1326,7 @@ function rTargets(){const tg=S.targets||{},b=S.bill,year=tg.year||2027,now=new D
  const days=Math.ceil((new Date(year,0,1)-now)/864e5);$("#cd").textContent=days>0?days:"GO";$("#cds").textContent=days>0?"days to go · new year, new targets":"2027 targets are live";
  const months=b?b.months:[],act=(k,m)=>inY?((months.find(x=>x.m===MON[m])||{by:{}}).by[k]||0):0;
  $("#tgK").textContent=inY?`Individual targets · ${MON[mi]} · Q${qi+1} · ${year}`:`Individual targets ${year} · tracking starts 1 January`;
- $("#tg").innerHTML=`<div class="tg" style="padding-top:0"><div></div>${["MONTH","QUARTER","YEAR"].map(x=>`<div class="k">${x}</div>`).join("")}</div>`+Object.keys(P).map(k=>{const p=P[k],m=tg.people?.[k]?.months||[],has=m.some(x=>+x>0);
+ $("#tg").innerHTML=`<div class="tg" style="padding-top:0"><div></div>${["MONTH","QUARTER","YEAR"].map(x=>`<div class="k">${x}</div>`).join("")}</div>`+Object.keys(P).map(k=>{const p=P[k],m=tgMonths(k),has=m.some(x=>+x>0);
   const mt=+m[mi]||0,qt=[0,1,2].reduce((a,j)=>a+(+m[qi*3+j]||0),0),yt=m.reduce((a,x)=>a+(+x||0),0),ma=act(k,mi),qa=[0,1,2].reduce((a,j)=>a+act(k,qi*3+j),0),ya=inY?months.reduce((a,x)=>a+(x.by[k]||0),0):0;
   const cell=(a,t)=>t?`<div><div class="pc"><span class="num">${kk(a)} / ${kk(t)}</span><b class="num">${Math.round(a/t*100)}%</b></div><div class="pb"><i style="background:linear-gradient(90deg,${p.hex},#fff)" data-w="${Math.min(100,a/t*100)}"></i></div></div>`:`<div class="tbd">target to be set</div>`;
   return `<div class="tg sep"><div class="row" style="gap:16px">${face(k,58,22)}<b style="font-size:30px;font-weight:800">${p.short}</b></div>${has?cell(ma,mt)+cell(qa,qt)+cell(ya,yt):cell(0,0)+cell(0,0)+cell(0,0)}</div>`}).join("");
@@ -1322,10 +1400,10 @@ const Q=[];let celOn=false;
 function celebrate(c){Q.push(c);if(!celOn)nextCel()}
 function nextCel(){const c=Q.shift();if(!c){celOn=false;stopTrack();return}celOn=true;const p=pick(c.who),walk=!!c.walk&&c.who in P,ph=walk&&photo(c.who);
  $("#celSw").style.background=p.hex;$("#cel .bg").style.background=`radial-gradient(900px 600px at 50% 45%,${p.hex}55,transparent 70%),#071528`;
- $("#celBox").innerHTML=walk?`<div class="wo">${ph?`<div class="woPh" style="background-image:url(${ph});--c:${p.hex}"></div>`:`<div class="woPh ini" style="--c:${p.hex}">${p.ini}</div>`}<div class="woR"><div class="kk">${esc(c.kicker||"NEW WIN")}</div><div class="who" style="color:#fff">${esc(p.name)}</div><div class="what">${esc(c.text||"")}</div>${c.value?`<div class="amt num" style="color:${p.hex}">${gbp(c.value)}</div>`:""}${tape(c.who)}</div></div>`:`<div class="kk">${esc(c.kicker||"NEW WIN")}</div><div class="who${c.who==="team"?" teamH":""}" style="color:${p.hex}">${esc(c.title||(c.who==="team"?"The Team":p.short))}</div><div class="what">${esc(c.text||"")}</div>${c.value?`<div class="amt num">${gbp(c.value)}</div>`:""}`;
+ $("#celBox").innerHTML=c.hit?hitHTML(c):walk?`<div class="wo">${ph?`<div class="woPh" style="background-image:url(${ph});--c:${p.hex}"></div>`:`<div class="woPh ini" style="--c:${p.hex}">${p.ini}</div>`}<div class="woR"><div class="kk">${esc(c.kicker||"NEW WIN")}</div><div class="who" style="color:#fff">${esc(p.name)}</div><div class="what">${esc(c.text||"")}</div>${c.value?`<div class="amt num" style="color:${p.hex}">${gbp(c.value)}</div>`:""}${tape(c.who)}</div></div>`:`<div class="kk">${esc(c.kicker||"NEW WIN")}</div><div class="who${c.who==="team"?" teamH":""}" style="color:${p.hex}">${esc(c.title||(c.who==="team"?"The Team":p.short))}</div><div class="what">${esc(c.text||"")}</div>${c.value?`<div class="amt num">${gbp(c.value)}</div>`:""}`;
  const lg=p.brand&&logo(p.brand)||logo("group");$("#celLogo").style.display=lg?"":"none";if(lg)$("#celLogo").src=lg;
- const el=$("#cel");el.classList.remove("on","walk");void el.offsetWidth;el.classList.add("on");el.classList.toggle("walk",walk);el.style.setProperty("--wc",p.hex);if(walk)playWalk(c.who);else horn();confetti(p.hex);setTimeout(()=>say(c.say||(walk?["Ladies and gentlemen",p.name,c.kicker?.toLowerCase(),c.text,c.value?"worth "+gbp(c.value):""]:[p.short==="Team"?"":p.short,c.kicker?.toLowerCase(),c.text,c.value?"worth "+gbp(c.value):""]).filter(Boolean).join(". ")),walk?1800:1200);
- setTimeout(()=>{el.classList.remove("on","walk");stopTrack();setTimeout(nextCel,500)},walk?((+c.value>=2500||/PERM|PLACEMENT/i.test(c.kicker||""))?19000:14000):8500)}
+ const el=$("#cel");el.classList.remove("on","walk");void el.offsetWidth;el.classList.add("on");el.classList.toggle("walk",walk);el.classList.toggle("hitOn",!!c.hit);if(c.hit)sweep($("#celBox"));el.style.setProperty("--wc",p.hex);if(walk)playWalk(c.who);else horn();confetti(p.hex);setTimeout(()=>say(c.say||(walk?["Ladies and gentlemen",p.name,c.kicker?.toLowerCase(),c.text,c.value?"worth "+gbp(c.value):""]:[p.short==="Team"?"":p.short,c.kicker?.toLowerCase(),c.text,c.value?"worth "+gbp(c.value):""]).filter(Boolean).join(". ")),walk?1800:1200);
+ setTimeout(()=>{el.classList.remove("on","walk","hitOn");stopTrack();setTimeout(nextCel,500)},walk?((+c.value>=2500||/PERM|PLACEMENT/i.test(c.kicker||""))?19000:14000):8500)}
 function confetti(team){const cv=$("#confetti"),x=cv.getContext("2d"),cols=[team,"#0076c0","#5bb8f5","#ffffff","#b4becc",team];
  const ps=[];for(let s=0;s<2;s++)for(let i=0;i<170;i++)ps.push({x:s?1900:20,y:1000,vx:(s?-1:1)*(Math.random()*20+8),vy:-Math.random()*30-14,r:Math.random()*12+6,c:cols[i%cols.length],a:Math.random()*6,s:(Math.random()-.5)*.3,d:Math.random()*400});
  const t0=performance.now();(function f(t){x.clearRect(0,0,1920,1080);const e=t-t0;ps.forEach(p=>{if(e<p.d)return;p.vy+=.55;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(e<8000)requestAnimationFrame(f);else x.clearRect(0,0,1920,1080)})(t0)}
@@ -1339,7 +1417,7 @@ let tSrc=null,bSrc=null,rq=null;
 let lastT="",lastB="";
 function setTemp(v,src,at){const h=JSON.stringify(v);if(h===lastT&&src===tSrc){S.srcTime=at||Date.now();tick();return}lastT=h;const n=parseTemp(v);if(!n)return;const o=S.temp,same=tSrc===src;tSrc=src;S.temp=n;S.src=src;S.srcTime=at||Date.now();if(o&&same)diff(o,n);milestones();upd()}
 function setBill(v,src,at){const h=JSON.stringify(v);if(h===lastB&&src===bSrc)return;lastB=h;const n=parseBill(v);if(!n)return;const o=S.bill,same=bSrc===src;bSrc=src;S.bill=n;if(src==="sheet"){S.src=src;S.srcTime=at||Date.now()}if(o&&same)diff(null,null,o,n);upd()}
-function upd(){clearTimeout(rq);rq=setTimeout(()=>{const id=active()[cur],sc=id&&$(`.screen[data-id="${id}"]`);if(sc){sc.classList.add("quiet");R[id]?.()}rTicker();tick()},350)}
+function upd(){clearTimeout(rq);rq=setTimeout(()=>{const id=active()[cur],sc=id&&$(`.screen[data-id="${id}"]`);if(sc){sc.classList.add("quiet");R[id]?.()}rTicker();tick();checkHits()},350)}
 function applyBrand(){const g=logo("group");$("#hlogo").innerHTML=g?`<img src="${g}" alt="Wentworth James">`:`<div class="wm"><b>Wentworth <strong>James</strong></b><span>Recruitment Group</span></div>`;
  ["#nLogo"].forEach(s=>{$(s).style.display=g?"":"none";if(g)$(s).src=g});const ln=logo("lion")||g,m=$("#mark");m.style.display=ln?"":"none";if(ln)m.src=ln;listBrand()}
 
@@ -1390,9 +1468,11 @@ $("#cS").onclick=async()=>{if(noDb("#cMs"))return;const name=$("#cN").value.trim
 function listC(){$("#cL").innerHTML=S.chals.map(c=>`<div class="li"><span>${esc(c.name)} · ${esc(P[c.a]?.short)} vs ${esc(P[c.b]?.short)}${c.end?" · ends "+esc(c.end):""}</span><button class="btn ghost" data-x="${c.id}">End</button></div>`).join("")||'<div class="empty" style="padding:8px">None yet.</div>'}
 $("#cL").onclick=async e=>{const id=e.target.dataset.x;if(id&&db)try{await db.doc("challenges/"+id).delete()}catch(_){}};
 function fillT(){const tg=S.targets||{};$("#tT").innerHTML=`<tr><th></th>${MON.map(m=>`<th>${m}</th>`).join("")}</tr>`+Object.keys(P).map(p=>`<tr><td style="font-weight:700;white-space:nowrap">${P[p].short}</td>${MON.map((_,i)=>`<td><input type="number" min="0" data-p="${p}" data-m="${i}" value="${tg.people?.[p]?.months?.[i]||""}"></td>`).join("")}</tr>`).join("");
+ $("#tAn").innerHTML=["danny","dave","kay","jay"].map(k=>`<div><label style="margin-top:0">${P[k].name}${k==="jay"?" (optional)":""}</label><input type="number" min="0" data-an="${k}" value="${+tg.people?.[k]?.annual||""}"></div>`).join("");
+ $("#tDv").innerHTML=DIVS.map(d=>`<div><label style="margin-top:0">${d.n}</label><input type="number" min="0" data-dv="${d.k}" placeholder="Same as ${P[d.who].short}" value="${+tg.divisions?.[d.k]?.annual||""}"></div>`).join("");
  const T=tg.team||{};$("#tS").value=T.sales||30000;$("#tM").value=T.margin||6400;$("#tH").value=T.hour||200;$("#tA").value=T.annual||""}
-$("#tSv").onclick=async()=>{if(noDb("#tMs"))return;const people={};Object.keys(P).forEach(p=>people[p]={months:Array(12).fill(0)});$$("#tT input").forEach(i=>people[i.dataset.p].months[+i.dataset.m]=+i.value||0);
- try{await db.doc("config/targets").set({year:2027,people,team:{sales:+$("#tS").value||0,margin:+$("#tM").value||0,hour:+$("#tH").value||0,annual:+$("#tA").value||0},updated:Date.now()});msg("#tMs","Saved")}catch(e){msg("#tMs","Couldn't save: "+(e.message||e.code))}};
+$("#tSv").onclick=async()=>{if(noDb("#tMs"))return;const people={};Object.keys(P).forEach(p=>people[p]={annual:0,months:Array(12).fill(0)});$$("#tT input").forEach(i=>people[i.dataset.p].months[+i.dataset.m]=+i.value||0);$$("#tAn input").forEach(i=>people[i.dataset.an].annual=+i.value||0);const divisions={};$$("#tDv input").forEach(i=>divisions[i.dataset.dv]={annual:+i.value||0});
+ try{await db.doc("config/targets").set({year:2027,people,divisions,team:{sales:+$("#tS").value||0,margin:+$("#tM").value||0,hour:+$("#tH").value||0,annual:+$("#tA").value||0},updated:Date.now()});msg("#tMs","Saved")}catch(e){msg("#tMs","Couldn't save: "+(e.message||e.code))}};
 const names={ivs:"Interviews",status:"Temp Pipeline",brief:"Morning briefing / Friday wrap",month:"Month Race",head:"Headlines",league:"Leaderboard",race:"Weekly Race",spot:"Spotlight",board:"Temp Board",perm:"Billings",records:"Hall of Fame",targets:"2027 Targets",chal:"Challenges & Wins"};
 function fillSet(){const s=S.settings;$("#sSec").value=s.seconds;$("#sHr").value=s.hours;$("#sOn").value=s.on??7;$("#sOff").value=s.off??19;$("#sScr").innerHTML=SCREENS.map(id=>`<label><input type="checkbox" value="${id}" ${!(s.hidden||[]).includes(id)?"checked":""}>${names[id]}</label>`).join("");
  $("#pDays").innerHTML=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((d,i)=>i&&i<6?`<label><input type="checkbox" value="${i}" ${(s.powerDays||[2,4]).includes(i)?"checked":""}>${d}</label>`:"").join("");$("#pSt").value=s.powerStart||"10:00";$("#sBe").value=s.boardEvery||2;$("#pEn").value=s.powerEnd||"11:00"}
@@ -1410,7 +1490,7 @@ function workdays(y,m,uptoDay){let n=0;const last=new Date(y,m+1,0).getDate(),en
 function monthPace(){const now=new Date(),y=now.getFullYear(),m=now.getMonth(),tot=workdays(y,m),done=Math.max(1,workdays(y,m,now.getDate()-(now.getHours()<12?1:0))),left=tot-workdays(y,m,now.getDate());return {tot,done,left:Math.max(0,left),m}}
 function rMonth(){const b=S.bill,el=$("#mr");if(!b){el.innerHTML='<div class="empty">Waiting for billings…</div>';return}
  const {tot,done,left,m}=monthPace(),keys=b.cols.map(c=>c.key),row=b.months[m]||{by:{}},prev=b.months[m-1]||{by:{}},tg=S.targets?.people||{},inY=new Date().getFullYear()===(S.targets?.year||2027);
- const rows=keys.map(k=>{const mtd=row.by[k]||0,proj=Math.round(mtd/done*tot),last=prev.by[k]||0,target=inY?(+tg[k]?.months?.[m]||0):0;return {k,mtd,proj,last,target}}).filter(r=>r.mtd||r.last||r.target).sort((a,c)=>c.proj-a.proj);
+ const rows=keys.map(k=>{const mtd=row.by[k]||0,proj=Math.round(mtd/done*tot),last=prev.by[k]||0,target=inY?(+tgMonths(k)[m]||0):0;return {k,mtd,proj,last,target}}).filter(r=>r.mtd||r.last||r.target).sort((a,c)=>c.proj-a.proj);
  $("#mrK").textContent=`${MON[m]} · ${left} working day${left===1?"":"s"} left · pace based on ${done} of ${tot} days`;
  const mx=Math.max(1,...rows.map(r=>Math.max(r.proj,r.last,r.target)))*1.08;
  el.innerHTML=rows.map((r,i)=>{const p=pick(r.k),goal=r.target||r.last,beat=r.proj>=goal&&goal;
@@ -1966,9 +2046,9 @@ nextCel=function(){const c=Q[0];_nextCel();if(!c)return;const walk=!!c.walk&&c.w
 
 /* --- monthly leaderboard: every month, every consultant, against target --- */
 function rMonthly(){const el=$("#monthly");if(!el)return;const b=S.bill;if(!b||!b.months.length){el.innerHTML='<div class="p empty">Waiting for billings…</div>';return}
- const tg=S.targets||{},ty=+tg.year||2027,now=new Date(),y=now.getFullYear(),cm=now.getMonth(),live27=y>=ty,keys=Object.keys(P).filter(k=>b.cols.some(c=>c.key===k)||(tg.people?.[k]?.months||[]).some(v=>+v>0));
- const val=(k,i)=>(b.months.find(m=>m.m===MON[i])||{by:{}}).by[k]||0,tgt=(k,i)=>live27?(+(tg.people?.[k]?.months||[])[i]||0):0,upto=cm+1;
- const rows=keys.map(k=>{const mv=MON.map((_,i)=>i<upto?val(k,i):null),tot=mv.reduce((a,v)=>a+(v||0),0),done=mv.filter((v,i)=>i<upto).length,ann=live27?(tg.people?.[k]?.months||[]).reduce((a,v)=>a+(+v||0),0):0;return {k,mv,tot,avg:tot/Math.max(1,done),ann}}).sort((a,c)=>c.tot-a.tot);
+ const tg=S.targets||{},ty=+tg.year||2027,now=new Date(),y=now.getFullYear(),cm=now.getMonth(),live27=y>=ty,keys=Object.keys(P).filter(k=>b.cols.some(c=>c.key===k)||tgMonths(k).some(v=>+v>0));
+ const val=(k,i)=>(b.months.find(m=>m.m===MON[i])||{by:{}}).by[k]||0,tgt=(k,i)=>live27?(+tgMonths(k)[i]||0):0,upto=cm+1;
+ const rows=keys.map(k=>{const mv=MON.map((_,i)=>i<upto?val(k,i):null),tot=mv.reduce((a,v)=>a+(v||0),0),done=mv.filter((v,i)=>i<upto).length,ann=live27?tgMonths(k).reduce((a,v)=>a+(+v||0),0):0;return {k,mv,tot,avg:tot/Math.max(1,done),ann}}).sort((a,c)=>c.tot-a.tot);
  const best=MON.map((_,i)=>i<upto?rows.reduce((w,r)=>(r.mv[i]||0)>(w?.v||0)?{k:r.k,v:r.mv[i]}:w,null):null);
  const mx=Math.max(1,...rows.flatMap(r=>r.mv.filter(v=>v!=null)));
  el.innerHTML=`<div class="p rise" style="height:100%;display:flex;flex-direction:column"><div class="row" style="justify-content:space-between"><div class="k">${live27?ty:y} · month by month · ${live27?"against target":"targets start January "+ty}</div><div class="mlLeg"><span><i class="hit"></i>Target hit</span><span><i class="near"></i>75%+</span><span><i class="crown"></i>Month winner</span></div></div>
@@ -2009,6 +2089,114 @@ function pdWatch(list){const fresh=!ls.get("pd-init");list.forEach(d=>{const key
   if(st==="deal"&&!was)celebrate({who:k,walk:true,kicker:"PERM PLACEMENT",text:`${d.cand} · ${d.client}${two}`,value:Math.round(d.fee)});
   else if(st==="inv")celebrate({who:k,kicker:"STARTED · INVOICE RAISED",text:`${d.cand} has started at ${d.client}`,value:Math.round(d.fee)})}}});ls.set("pd-init","1")}
 Object.assign(R,{permpipe:rPermPipe});{const st=document.createElement("style");st.textContent=".ppNote{margin-top:18px;font-size:14px;line-height:1.5;color:var(--silver)}";document.head.appendChild(st)}Object.assign(names,{permpipe:"Perm Deals (billed v invoiced)"});
+
+/* ===== v18: 2027 targets screens (shown once targets are set, in the target year), billings league table, month target hit ===== */
+/* data: S.pc (Perm Billings Calc, temp and perm per person per month); targets: config/targets.people.<key>.annual (+ optional months), config/targets.divisions.<eng|con|us>.annual */
+const TGK=["danny","dave","kay"],TINT={danny:"#9fd0f7",dave:"#ffd690",kay:"#f2a7ae",jay:"#e8eef6"};
+const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DIVS=[{k:"eng",n:"Engineering & Manufacturing",who:"danny"},{k:"con",n:"Construction",who:"dave"},{k:"us",n:"USA",who:"kay"}];
+function tgAnnual(k){const p=S.targets?.people?.[k]||{};return +p.annual>0?+p.annual:(p.months||[]).reduce((a,v)=>a+(+v||0),0)}
+function tgMonths(k){const p=S.targets?.people?.[k]||{},m=(p.months||[]).map(v=>+v||0);if(m.some(v=>v>0))return MON.map((_,i)=>m[i]||0);const a=+p.annual||0;return a>0?MON.map(()=>a/12):[]}
+function tgOn(){const t=S.targets;return !!t&&new Date().getFullYear()===+t.year&&TGK.some(k=>tgAnnual(k)>0)}
+function tgCtx(){const now=new Date(),y=now.getFullYear(),m=now.getMonth(),d=now.getDate(),tot=workdays(y,m),dayNo=workdays(y,m,d),done=workdays(y,m,d-(now.getHours()<12?1:0)),mP=tot?Math.min(1,done/tot):0,qs=Math.floor(m/3)*3;
+ let qLeft=tot-dayNo;for(let i=m+1;i<qs+3;i++)qLeft+=workdays(y,i);return {y,m,tot,dayNo,mP,qs,qLeft,qP:(m-qs+mP)/3,yP:(m+mP)/12,el:m+mP}}
+function tgP(k){const c=S.pc?.people?.[k],z=Array(12).fill(0);return {k,p:P[k],tint:TINT[k],t:c?c.temp:z,pm:c?c.perm:z,mt:tgMonths(k),ann:tgAnnual(k)}}
+const sumR=(a,f,t)=>a.slice(f,t).reduce((x,y)=>x+(+y||0),0);
+const tgChip=(a,t,pace,toGo)=>!t?["","No target set"]:a>=t?["hit","Target hit"]:a>=t*pace?["ok","On track"]:["",toGo?kk(t-a)+" to go":kk(t*pace-a)+" behind today"];
+/* ring: temp first in the person's colour, then perm in the lighter tint, gold second lap over 100%, white marker where the target is today */
+function tRing(size,sw,segs,tgt,pace,lab,delay){const c=size/2,r=c-sw/2-(pace==null?1:6),C=2*Math.PI*r,f=segs.map(([col,v])=>({col,f:tgt>0?Math.max(0,+v||0)/tgt:0})),tot=f.reduce((a,x)=>a+x.f,0);
+ const spec={C,c,G:size>150?4:2,f:f.map(x=>x.f),tot,pace:pace==null?null:Math.max(0,Math.min(1,pace)),d:delay||0};
+ return `<div class="tgRing" style="width:${size}px;height:${size}px"><svg class="tgsv" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" data-spec='${JSON.stringify(spec)}' aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="rgba(180,190,204,.12)" stroke-width="${sw}"/>${f.map(x=>`<circle class="sg" cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${x.col}" stroke-width="${sw}" stroke-dasharray="0 ${C}" transform="rotate(-90 ${c} ${c})"/>`).join("")}<circle class="gd" cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#ffc94d" stroke-width="${sw}" stroke-dasharray="0 ${C}" transform="rotate(-90 ${c} ${c})"/>${pace==null?"":`<line class="tmk" x1="${c}" y1="${c-r-sw/2-3}" x2="${c}" y2="${c-r+sw/2+5}" stroke="#fff" stroke-width="4" stroke-linecap="round" transform="rotate(0 ${c} ${c})"/>`}</svg>${lab?`<div class="l">${lab}</div>`:""}</div>`}
+const CUF={k:kk,p:x=>Math.round(x)+"%"};
+/* sweep rings and bars from empty, swing the today marker round and count the big figures up; a data refresh (quiet) just shows the final state */
+function sweep(root){if(!root)return;const q=!!root.closest(".screen.quiet");
+ const rings=[...root.querySelectorAll("svg.tgsv")].map(s=>({o:JSON.parse(s.dataset.spec),sg:[...s.querySelectorAll(".sg")],gd:s.querySelector(".gd"),mk:s.querySelector(".tmk")})),bars=[...root.querySelectorAll("[data-bw]")];
+ const draw=e=>{rings.forEach(({o,sg,gd,mk})=>{const x=o.d?Math.max(0,Math.min(1,(e-o.d)/(1-o.d))):e;let cum=0;sg.forEach((el,i)=>{const st=o.C*Math.min(1,cum)*x,en=o.C*Math.min(1,cum+o.f[i])*x,len=en-st;el.setAttribute("stroke-dasharray",Math.max(0,len-(len>o.G?o.G:0)).toFixed(1)+" "+o.C.toFixed(1));el.setAttribute("stroke-dashoffset",(-st).toFixed(1));cum+=o.f[i]});
+   if(gd)gd.setAttribute("stroke-dasharray",(o.tot>1?o.C*Math.min(1,o.tot-1)*Math.max(0,x*2-1):0).toFixed(1)+" "+o.C.toFixed(1));
+   if(mk&&o.pace!=null)mk.setAttribute("transform",`rotate(${(o.pace*360*x).toFixed(1)} ${o.c} ${o.c})`)});
+  bars.forEach(b=>b.style.width=(Math.max(0,+b.dataset.bw||0)*e).toFixed(2)+"%")};
+ root.querySelectorAll("[data-cu]").forEach(el=>{const to=+el.dataset.cu||0,f=CUF[el.dataset.cf]||kk;el.dataset.v=q?to:0;el.textContent=f(q?to:0);if(!q)setTimeout(()=>count(el,to,f,1600),400)});
+ const id=root._sw=(root._sw||0)+1;if(q){draw(1);return}draw(0);
+ setTimeout(()=>{const t0=performance.now();(function f(t){if(root._sw!==id)return;const x=Math.min(1,(t-t0)/1600);draw(1-Math.pow(1-x,3));if(x<1)requestAnimationFrame(f)})(t0)},400)}
+const tgWait=el=>{el.innerHTML='<div class="p empty">Waiting for billings…</div>'};
+const tgHead=(k,lg)=>`<div class="row rise" style="justify-content:space-between"><div class="k">${k}</div><div class="lg">${lg}</div></div>`;
+const LG_MK='<span><i class="mkr"></i>Where target is today</span>',LG_TP='<span><i class="sw" style="background:#8fa1bb"></i>Temp</span><span><i class="sw" style="background:#dfe5ee"></i>Perm (lighter shade)</span>';
+function tgSub(id,s){const sc=$(`.screen[data-id="${id}"]`);if(sc)sc.dataset.s=s}
+
+/* 1. this month */
+function rTgMonth(){const el=$("#tgmonth");if(!el)return;if(!S.pc)return tgWait(el);const X=tgCtx(),ty=+S.targets?.year||X.y;tgSub("tgmonth",`${ty} targets · ${MONL[X.m]} so far`);
+ el.innerHTML=`<div class="tgS">${tgHead(`${ty} targets · ${MONL[X.m]} ${X.y}`,`<span>Day ${X.dayNo} of ${X.tot}</span>${LG_MK}`)}<div class="tgCards">${TGK.map((k,i)=>{const d=tgP(k),ta=d.t[X.m]||0,pa=d.pm[X.m]||0,a=ta+pa,t=d.mt[X.m]||0,[cc,ct]=tgChip(a,t,X.mP),mx=Math.max(a,t)||1;
+  return `<div class="p tgCard rise d${i+1} ${cc==="hit"?"hit":""}"><div class="tgHd"><div><b>${esc(d.p.name)}</b><small>${esc(d.p.team)}</small></div><div class="tgChip ${cc}">${esc(ct)}</div></div>
+   <div style="align-self:center">${tRing(370,30,[[d.p.hex,ta],[d.tint,pa]],t,X.mP,`<b class="tgPct num" style="font-size:92px" data-cu="${t?a/t*100:0}" data-cf="p">0%</b><span class="tgOf num">${kk(a)} of ${t?kk(t):"no target"}</span>`)}</div>
+   <div class="tgMu"><div class="h"><span>MADE UP OF</span><span>${!t?"":a>=t?"TARGET HIT":kk(t-a)+" TO GO"}</span></div><div class="tgBar"><i style="background:${d.p.hex}" data-bw="${ta/mx*100}"></i><i style="background:${d.tint}" data-bw="${pa/mx*100}"></i></div><div class="tgLeg"><span><i style="background:${d.p.hex}"></i>Temp ${kk(ta)}</span><span><i style="background:${d.tint}"></i>Perm ${kk(pa)}</span></div></div></div>`}).join("")}</div></div>`;
+ sweep(el)}
+
+/* 2. quarter and year */
+function rTgYear(){const el=$("#tgyear");if(!el)return;if(!S.pc)return tgWait(el);const X=tgCtx(),ty=+S.targets?.year||X.y,qn="Q"+(X.qs/3+1),cols="grid-template-columns:320px repeat(2,minmax(0,1fr)) 330px";tgSub("tgyear",`${ty} targets · ${qn} and the year so far`);
+ const blk=(d,ta,pa,T,pace)=>{const a=ta+pa,diff=a-T*pace,note=!T?"No target set":a>=T?"Target hit":diff>=0?kk(diff)+" ahead of today":kk(-diff)+" behind today";
+  return `<div class="tgQ">${tRing(180,20,[[d.p.hex,ta],[d.tint,pa]],T,pace,`<b class="tgPct num" style="font-size:52px" data-cu="${T?a/T*100:0}" data-cf="p">0%</b>`)}<div class="t"><b class="num">${kk(a)} <span>of ${T?kk(T):"–"}</span></b><div class="num">Temp ${kk(ta)} · Perm ${kk(pa)}</div><div class="nt ${T&&diff>=0?"up":""}">${note}</div></div></div>`};
+ el.innerHTML=`<div class="tgS">${tgHead(`${ty} targets · ${MONL[X.m]} ${X.y}`,LG_TP+LG_MK)}<div class="tgCols" style="${cols}"><span></span><span>${qn} · ${X.qLeft} working day${X.qLeft===1?"":"s"} left</span><span>${X.y} · year to date</span><span>Average month · ${X.y}</span></div>
+  <div class="tgRows">${TGK.map((k,i)=>{const d=tgP(k),qT=sumR(d.mt,X.qs,X.qs+3),yta=sumR(d.t,0,X.m+1),ypa=sumR(d.pm,0,X.m+1),ya=yta+ypa,left=12-X.el,need=d.ann?Math.max(0,(d.ann-ya)/Math.max(left,1/22)):0;
+   return `<div class="p tgRow rise d${i+1}" style="${cols};--tc:${d.p.hex}"><div class="tgNm"><b>${esc(d.p.name)}</b><small>${esc(d.p.team)}</small></div>${blk(d,sumR(d.t,X.qs,X.m+1),sumR(d.pm,X.qs,X.m+1),qT,X.qP)}${blk(d,yta,ypa,d.ann,X.yP)}
+    <div class="tgAvg"><div><span>Monthly target</span><b class="num">${d.ann?kk(d.ann/12):"–"}</b></div><div><span>Average so far</span><b class="num">${kk(ya/Math.max(X.el,1/22))}</b></div><div class="nd"><span>Needed a month</span><b class="num">${!d.ann?"–":ya>=d.ann?"Target hit":kk(need)}</b></div><small>${d.ann?`average for the rest of the year to hit ${kk(d.ann)}`:"no annual target set"}</small></div></div>`}).join("")}</div></div>`;
+ sweep(el)}
+
+/* 3. month by month */
+function rTgSeason(){const el=$("#tgseason");if(!el)return;if(!S.pc)return tgWait(el);const X=tgCtx(),ty=+S.targets?.year||X.y,cols="grid-template-columns:290px minmax(0,1fr) 250px";tgSub("tgseason",`${ty} targets · year to date`);
+ el.innerHTML=`<div class="tgS">${tgHead(`${ty} targets · year to date`,`<span><i class="hal" style="border-color:#ffc94d"></i>Month target hit</span><span><i class="hal"></i>This month</span><span>Each ring: temp, then perm in a lighter shade</span>`)}
+  <div class="tgCols" style="${cols}"><span></span><div class="tgMons">${MON.map((m,i)=>`<span style="color:${i===X.m?"#fff":"var(--mute)"}">${m}</span>`).join("")}</div><span></span></div>
+  <div class="tgRows">${TGK.map((k,ri)=>{const d=tgP(k);let best=0,bi=-1;
+   const ms=MON.map((_,i)=>{if(i>X.m)return `<div class="tgM fut"><div class="hl">${tRing(72,12,[],1,null)}</div><span></span></div>`;const ta=d.t[i]||0,pa=d.pm[i]||0,a=ta+pa,t=d.mt[i]||0,hit=t>0&&a>=t;if(a>best){best=a;bi=i}
+    return `<div class="tgM ${i===X.m?"cur":hit?"hit":""}"><div class="hl">${tRing(72,12,[[d.p.hex,ta],[d.tint,pa]],t,null,"",Math.min(.45,i*.04))}</div><span class="num">${t?Math.round(a/t*100)+"%":a?kk(a):""}</span></div>`}).join("");
+   const yt=sumR(d.t,0,X.m+1),yp=sumR(d.pm,0,X.m+1),ya=yt+yp,den=Math.max(ya,d.ann)||1;
+   return `<div class="p tgRow rise d${ri+1}" style="${cols};--tc:${d.p.hex}"><div class="tgNm"><b><i class="dt" style="background:${d.p.hex}"></i>${esc(d.p.name)}</b><small style="padding-left:24px">${esc(d.p.team)}</small></div><div class="tgMons">${ms}</div>
+    <div class="tgSo"><div><span class="h">${X.y} SO FAR</span><div class="v"><b class="num" ${d.ann?`data-cu="${ya/d.ann*100}" data-cf="p"`:""}>${d.ann?"0%":kk(ya)}</b><span class="num">${d.ann?`${kk(ya)} of ${kk(d.ann)}`:"no target set"}</span></div><div class="tgBar"><i style="background:${d.p.hex}" data-bw="${yt/den*100}"></i><i style="background:${d.tint}" data-bw="${yp/den*100}"></i></div></div>
+     <div><span class="h">BEST MONTH</span><b class="bm num">${bi>=0?kk(best)+" · "+MONL[bi].slice(0,3):"–"}</b></div></div></div>`}).join("")}</div></div>`;
+ sweep(el)}
+
+/* 4. by division (each division is its consultant's temp and perm; Jay's shared deals have no data source yet) */
+function rTgDiv(){const el=$("#tgdiv");if(!el)return;if(!S.pc)return tgWait(el);const X=tgCtx(),ty=+S.targets?.year||X.y;tgSub("tgdiv",`${ty} targets · ${MONL[X.m]} so far`);
+ el.innerHTML=`<div class="tgS">${tgHead(`${ty} targets · ${MONL[X.m]} ${X.y} · by division`,`<span>Each ring is built from who contributed</span>${LG_MK}`)}<div class="tgCards">${DIVS.map((dv,i)=>{const d=tgP(dv.who),ann=+S.targets?.divisions?.[dv.k]?.annual||d.ann,mt=ann/12,ta=d.t[X.m]||0,pa=d.pm[X.m]||0,a=ta+pa,[cc,ct]=tgChip(a,mt,X.mP,1);
+  const qa=sumR(d.t,X.qs,X.m+1)+sumR(d.pm,X.qs,X.m+1),ya=sumR(d.t,0,X.m+1)+sumR(d.pm,0,X.m+1),qT=ann/4,sh=d.p.short;
+  const lng=(l,v,T,pace)=>`<div><div class="h"><span>${l}</span><b class="num" ${T?`data-cu="${v/T*100}" data-cf="p"`:""}>${T?"0%":"–"}</b></div><div class="tgLb"><i style="background:${d.p.hex}" data-bw="${T?Math.min(100,v/T*100):0}"></i><em style="left:${(pace*100).toFixed(1)}%"></em></div></div>`;
+  return `<div class="p tgCard tgDiv rise d${i+1}" style="--tc:${d.p.hex}"><div class="tgHd"><div><b>${esc(dv.n)}</b></div><div class="tgChip ${cc}">${esc(ct)}</div></div>
+   <div style="align-self:center">${tRing(330,30,[[d.p.hex,ta],[d.tint,pa]],mt,X.mP,`<b class="tgPct num" style="font-size:80px" data-cu="${mt?a/mt*100:0}" data-cf="p">0%</b><span class="tgOf num" style="font-size:17px">${kk(a)} of ${mt?kk(mt):"no target"}</span>`)}</div>
+   <div class="tgMu"><div class="h"><span>MADE UP OF</span></div><div class="tgPart"><span><i style="background:${d.p.hex}"></i>${esc(sh)} · temp</span><span class="num">${kk(ta)}</span></div><div class="tgPart"><span><i style="background:${d.tint}"></i>${esc(sh)} · perm</span><span class="num">${kk(pa)}</span></div></div>
+   <div class="tgLong">${lng("Q"+(X.qs/3+1),qa,qT,X.qP)}${lng(String(X.y),ya,ann,X.yP)}</div></div>`}).join("")}</div></div>`;
+ sweep(el)}
+
+/* 5. league table: ranked by this month's billings (the previous month during the first 5 working days) */
+function rLgTable(){const el=$("#mleague");if(!el)return;const pc=S.pc;if(!pc)return tgWait(el);
+ const now=new Date(),y=now.getFullYear(),m=now.getMonth(),lm=m>0&&workdays(y,m,now.getDate())<=5?m-1:m,on=tgOn();
+ const v=(k,i,w)=>+(pc.people[k]?.[w]?.[i])||0,tot=(k,i)=>v(k,i,"temp")+v(k,i,"perm"),ytd=(k,i)=>{let s=0;for(let j=0;j<=i;j++)s+=tot(k,j);return s};
+ const rank=i=>[...TGK].sort((a,c)=>tot(c,i)-tot(a,i)||ytd(c,i)-ytd(a,i)),nr=rank(lm),pr=lm>0?rank(lm-1):null,mx=Math.max(1,...TGK.map(k=>tot(k,lm)));
+ const sc=$('.screen[data-id="mleague"]');if(sc){sc.dataset.t="League table · "+MONL[lm]+(lm===m?" so far":"");sc.dataset.s=`Billings ${y} · temp + perm`}
+ const MV={up:["M6 15l6-6 6 6","#7fe3bf"],dn:["M6 9l6 6 6-6","#ff9b9b"],eq:["M6 12h12","#8fa1bb"]};
+ const rows=nr.map((k,pos)=>{const p=P[k],ta=v(k,lm,"temp"),pa=v(k,lm,"perm"),a=ta+pa,yv=ytd(k,lm),mv=pr?pr.indexOf(k)-pos:0,[ic,col]=MV[mv>0?"up":mv<0?"dn":"eq"],ann=on?tgAnnual(k):0;
+  return `<div class="lgT lgR rise d${pos+1} ${pos===0&&a>0?"lead":""}"><div class="lgPos"><b>${pos+1}</b><span class="lgMv" style="color:${col}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${ic}"/></svg>${mv?Math.abs(mv):""}</span></div>
+   <div class="lgW">${face(k,60,21)}<div style="min-width:0"><b>${esc(p.name)}</b><small>${esc(p.team)}</small></div></div>
+   <div class="lgM"><b class="num" data-cu="${a}">£0</b><div class="tgBar"><i style="background:${p.hex}" data-bw="${ta/mx*100}"></i><i style="background:${TINT[k]}" data-bw="${pa/mx*100}"></i></div><span class="num">Temp ${kk(ta)} · Perm ${kk(pa)}</span></div>
+   <div class="lgN"><b class="num">${kk(yv/(lm+1))}</b><span>over ${lm+1} month${lm?"s":""}</span></div>
+   <div class="lgN"><b class="num" data-cu="${yv}">£0</b>${ann?`<span class="num">${Math.round(yv/ann*100)}% of ${kk(ann)} target</span>`:""}</div></div>`}).join("");
+ const sM=TGK.reduce((s,k)=>s+tot(k,lm),0),sY=TGK.reduce((s,k)=>s+ytd(k,lm),0);
+ el.innerHTML=`<div class="tgS">${tgHead(`Billings · ${y} · ranked on ${MONL[lm]}`,`<span><i class="sw" style="background:#8fa1bb"></i>Temp</span><span><i class="sw" style="background:#dfe5ee"></i>Perm (lighter shade)</span>`)}
+  <div class="lgT lgH"><span>Position</span><span>Consultant</span><span>${MONL[lm]} billings</span><span>Monthly average</span><span>${y} billings</span></div>
+  <div class="tgRows" style="gap:14px">${rows}</div>
+  <div class="lgT lgTot rise d4"><span></span><b>Team total</b><b class="num">${kk(sM)}</b><b class="num r">${kk(sY/(lm+1))}</b><b class="num r">${kk(sY)}</b></div></div>`;
+ sweep(el)}
+
+/* 6. month target hit: once per person per month, never on first boot for a month already hit */
+function hitHTML(c){const k=c.who,p=pick(k),ph=photo(k),ta=+c.ta||0,pa=+c.pa||0,a=ta+pa,t=+c.tgt||1,tint=TINT[k]||"#e8eef6";
+ return `<div class="hitc"><div style="justify-self:center">${tRing(600,44,[[p.hex,ta],[tint,pa]],t,null,ph?`<div class="hitPh" style="background-image:url(${ph})"></div>`:`<div class="hitPh" style="background:${p.hex}">${esc(p.ini)}</div>`)}</div>
+ <div style="display:flex;flex-direction:column;gap:28px;min-width:0"><div class="hitK">${ico("check",22)}${esc(c.kicker||"MONTH TARGET HIT")}</div><div class="hitN">${esc(p.name)}</div><div class="hitT">${esc(c.text||"")}</div>
+  <div class="hitB"><div><span class="h">THE MONTH</span><b class="tgPct num" style="font-size:72px">${Math.round(a/t*100)}%</b><span class="num" style="font-size:18px;font-weight:600;color:var(--ice)">${kk(a)}${a>t?" · "+kk(a-t)+" over":""}</span></div>
+  <div style="flex:1.3;gap:12px"><span class="h">MADE UP OF</span><div class="tgBar"><i style="background:${p.hex};width:${a?ta/a*100:0}%"></i><i style="background:${tint};width:${a?pa/a*100:0}%"></i></div><div class="tgLeg num" style="justify-content:space-between;font-size:22px;font-weight:700"><span><i style="background:${p.hex}"></i>Temp ${kk(ta)}</span><span><i style="background:${tint}"></i>Perm ${kk(pa)}</span></div></div></div></div></div>`}
+function checkHits(){if(!S.pc||!tgOn())return;const now=new Date(),y=now.getFullYear(),m=now.getMonth();
+ TGK.forEach(k=>{const t=tgMonths(k)[m]||0;if(!t)return;const ta=+(S.pc.people[k]?.temp[m])||0,pa=+(S.pc.people[k]?.perm[m])||0,a=ta+pa,key=`mth-${y}-${m}-${k}`;
+  if(a>=t&&!ls.get(key)){ls.set(key,booted?String(Date.now()):"1");if(booted)celebrate({who:k,hit:1,kicker:"MONTH TARGET HIT",text:`${MONL[m]} target of ${kk(t)} reached`,value:Math.round(a),ta,pa,tgt:t,say:`${P[k].short} has hit the ${MONL[m]} target. Brilliant work!`})}})}
+["tgmonth","tgyear","tgseason","tgdiv"].forEach(id=>GATE[id]=tgOn);
+Object.assign(R,{tgmonth:rTgMonth,tgyear:rTgYear,tgseason:rTgSeason,tgdiv:rTgDiv,mleague:rLgTable});
+Object.assign(names,{mleague:"League Table (this month's billings)",tgmonth:"Targets · This Month (once targets are set)",tgyear:"Targets · Quarter and Year (once targets are set)",tgseason:"Targets · Month by Month (once targets are set)",tgdiv:"Targets · By Division (once targets are set)"});
 
 /* priority screens (Jay, 23 Nov): Temp Board and Interviews come round after every couple of screens and stay 4x as long */
 BOARDS.length=0;BOARDS.push("board","ivs");
